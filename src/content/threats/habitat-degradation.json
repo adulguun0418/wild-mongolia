@@ -1,0 +1,26 @@
+{
+  "order": 1,
+  "title": {
+    "en": "Habitat degradation",
+    "mn": "Амьдрах орчны доройтол"
+  },
+  "text": {
+    "en": "Overgrazing, erosion and desertification are wearing down the steppe and desert steppe, leaving less grass and cover for wild grazers.",
+    "mn": "Хэт бэлчээрлэлт, элэгдэл, цөлжилт тал хээр, цөлөрхөг хээрийг доройтуулж, зэрлэг туруутан амьтдад өвс, нөмөр хоргодох газар багасч байна."
+  },
+  "species": [
+    "saiga",
+    "khulan",
+    "goitered-gazelle",
+    "marmot",
+    "argali"
+  ],
+  "photo": {
+    "file": "threat-degradation-1.jpg",
+    "alt": {
+      "en": "Goats and sheep crowding a bare, overgrazed pasture in Mongolia",
+      "mn": "Монголд хэт бэлчээрлэсэн нүцгэн бэлчээрт бөөгнөрсөн ямаа, хонь"
+    },
+    "position": "50% 60%"
+  }
+}

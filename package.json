@@ -1,0 +1,45 @@
+{
+  "name": "wild-mongolia",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "photos:fetch": "tsx scripts/fetch-photos.ts",
+    "map:build": "tsx scripts/build-map.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-serif": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "@typescript-eslint/parser": "^8.76.0",
+    "d3-geo": "^3.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "world-atlas": "^2.0.2"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

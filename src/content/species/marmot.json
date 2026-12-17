@@ -1,0 +1,168 @@
+{
+  "slug": "marmot",
+  "order": 10,
+  "featured": false,
+  "name": {
+    "en": "Mongolian marmot (tarvaga)",
+    "mn": "Тарвага"
+  },
+  "scientificName": "Marmota sibirica",
+  "category": "mammal",
+  "habitats": [
+    "steppe",
+    "mountains"
+  ],
+  "iucn": {
+    "status": "EN",
+    "year": 2016,
+    "verified": false
+  },
+  "national": {
+    "status": "EN",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "The sociable burrowing rodent of the steppe — once abundant, now Endangered.",
+    "mn": "Тал хээрийн нийтэч, нүхэнд амьдардаг мэрэгч — нэгэн цагт элбэг байсан ч одоо устаж байгаа."
+  },
+  "intro": {
+    "en": "The Mongolian marmot, or tarvaga, lives in family colonies on the steppe and mountain slopes. Its burrows shelter many other animals, and it is important prey for eagles, foxes and wolves. Heavy hunting for meat and fur caused a steep decline.",
+    "mn": "Тарвага тал хээр, уулын энгэрт гэр бүлээрээ колони үүсгэн амьдардаг. Түүний нүх бусад олон амьтанд хоргодох байр болдог бөгөөд бүргэд, үнэг, чонын чухал идэш юм. Мах, арьсных нь төлөө хэт их агнасны улмаас тоо толгой нь эрс цөөрсөн."
+  },
+  "habitat": {
+    "en": "Steppe and forest-steppe grasslands and mountain meadows where the soil allows deep burrows.",
+    "mn": "Гүн нүх ухах боломжтой хөрстэй тал хээр, ойт хээр, уулын нуга."
+  },
+  "distribution": {
+    "en": "Widespread across northern, central and eastern Mongolia, from the Altai to the eastern steppe.",
+    "mn": "Алтайгаас Дорнод тал хүртэл хойд, төв, зүүн Монголд өргөн тархсан."
+  },
+  "diet": {
+    "en": "Grasses, herbs and flowers.",
+    "mn": "Өвс, ногоо, цэцэг."
+  },
+  "facts": [
+    {
+      "en": "Marmots hibernate in family burrows through the long winter, roughly from autumn to spring.",
+      "mn": "Тарвага урт өвлийг намраас хавар хүртэл гэр бүлээрээ нүхэндээ ичиж өнгөрөөдөг."
+    },
+    {
+      "en": "Marmots can carry plague bacteria, so hunting and eating them is a health risk as well as illegal.",
+      "mn": "Тарвага тарваган тахлын нян тээж болох тул агнах, идэх нь хууль бус төдийгүй эрүүл мэндэд аюултай."
+    },
+    {
+      "en": "Their burrows are used by many other animals, from corsac foxes to birds.",
+      "mn": "Тарваганы нүхийг хярс үнэгнээс эхлээд шувуу хүртэл олон амьтан ашигладаг."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Overhunting for meat and fur, including illegal hunting.",
+      "mn": "Мах, арьсны төлөө хэт агнах, хулгайн ан."
+    },
+    {
+      "en": "Illegal trade in skins.",
+      "mn": "Арьсны хууль бус худалдаа."
+    },
+    {
+      "en": "Degradation of steppe pasture.",
+      "mn": "Тал хээрийн бэлчээр доройтох."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Enforcing hunting bans and controlling the skin trade.",
+      "mn": "Агнуурын хоригийг хэрэгжүүлж, арьсны худалдааг хянах."
+    },
+    {
+      "en": "Monitoring colonies to track recovery.",
+      "mn": "Колониудыг тоолж, сэргэлтийг хянах."
+    },
+    {
+      "en": "Public awareness about plague risk and legal protection.",
+      "mn": "Тахлын эрсдэл, хууль эрх зүйн хамгааллын талаар олон нийтэд сурталчлах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "marmot-1.jpg",
+      "alt": {
+        "en": "Two Mongolian marmots on a lichen-covered rock at Hustai National Park",
+        "mn": "Хустайн байгалийн цогцолборт газарт хагтай хадан дээр байгаа хоёр тарвага"
+      },
+      "position": "58% 30%"
+    },
+    {
+      "file": "marmot-2.jpg",
+      "alt": {
+        "en": "A marmot resting by its burrow in tall grass, Hustai National Park",
+        "mn": "Хустайд өндөр өвсөн дунд нүхнийхээ дэргэд хэвтэх тарвага"
+      },
+      "position": "45% 25%"
+    },
+    {
+      "file": "marmot-3.jpg",
+      "alt": {
+        "en": "A marmot moving through tall steppe grass, Hustai National Park",
+        "mn": "Хустайд өндөр өвсөн дундуур явж буй тарвага"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          88.5,
+          49.8
+        ],
+        [
+          96,
+          50.6
+        ],
+        [
+          104,
+          50.3
+        ],
+        [
+          110,
+          50
+        ],
+        [
+          116,
+          49.8
+        ],
+        [
+          119.5,
+          47.6
+        ],
+        [
+          115,
+          45.6
+        ],
+        [
+          108,
+          46.3
+        ],
+        [
+          101,
+          46.3
+        ],
+        [
+          95,
+          46.8
+        ],
+        [
+          90.5,
+          47.5
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "slug": "steppe-eagle",
+  "order": 12,
+  "featured": false,
+  "name": {
+    "en": "Steppe eagle",
+    "mn": "Тал бүргэд"
+  },
+  "scientificName": "Aquila nipalensis",
+  "category": "bird",
+  "habitats": [
+    "steppe",
+    "gobi"
+  ],
+  "iucn": {
+    "status": "EN",
+    "year": 2021,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Birds",
+      "mn": "Монгол орны шувуудын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "A large migratory eagle that raises its chicks on the open Mongolian steppe.",
+    "mn": "Монголын задгай тал хээрт дэгдээхийгээ өсгөдөг нүүдлийн том бүргэд."
+  },
+  "intro": {
+    "en": "The steppe eagle is a large brown eagle that nests on the open steppe and migrates to South Asia, the Middle East and Africa for the winter. Once common across the Eurasian grasslands, it declined rapidly and is now Endangered.",
+    "mn": "Тал бүргэд бол задгай тал хээрт үүрлэж, өвлийг Өмнөд Ази, Ойрхи Дорнод, Африкт өнгөрөөдөг том хүрэн бүргэд юм. Нэгэн цагт Евразийн тал нутаг даяар элбэг байсан ч эрс цөөрч, одоо устаж байгаа ангилалд багтсан."
+  },
+  "habitat": {
+    "en": "Open steppe and semi-desert; it nests on the ground, on rocky outcrops or on low shrubs.",
+    "mn": "Задгай тал хээр, хагас цөл; газар дээр, хадан хясаа эсвэл намхан бут дээр үүрлэдэг."
+  },
+  "distribution": {
+    "en": "Throughout the steppe and desert steppe of Mongolia in summer.",
+    "mn": "Зуны улиралд Монголын тал хээр, цөлөрхөг хээр даяар."
+  },
+  "diet": {
+    "en": "Rodents such as ground squirrels, voles, pikas and young marmots; also carrion.",
+    "mn": "Зурам, огдой, оготно, тарваганы зулзага зэрэг мэрэгч; мөн сэг зэм."
+  },
+  "facts": [
+    {
+      "en": "Unlike most eagles, it often nests directly on the ground.",
+      "mn": "Ихэнх бүргэдээс ялгаатай нь ихэвчлэн шууд газар дээр үүрлэдэг."
+    },
+    {
+      "en": "Electrocution on power lines is one of the main causes of death for steppe eagles in Mongolia.",
+      "mn": "Цахилгааны шугамд цохиулах нь Монгол дахь тал бүргэдийн үхлийн гол шалтгаануудын нэг."
+    },
+    {
+      "en": "Livestock painkillers such as diclofenac in carcasses poison eagles on their South Asian wintering grounds.",
+      "mn": "Сэг зэм дэх диклофенак зэрэг малын өвдөлт намдаах эм Өмнөд Азид өвөлждөг бүргэдийг хордуулдаг."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Electrocution on power lines.",
+      "mn": "Цахилгааны шугамд цохиулах."
+    },
+    {
+      "en": "Poisoning — rodent poisons and veterinary drugs in carcasses.",
+      "mn": "Хордлого — мэрэгчийн хор, сэг зэм дэх малын эм."
+    },
+    {
+      "en": "Disturbance and destruction of ground nests.",
+      "mn": "Газар дээрх үүрийг үймүүлэх, сүйтгэх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Bird-safe power lines.",
+      "mn": "Шувуунд аюулгүй цахилгааны шугам."
+    },
+    {
+      "en": "Protecting nests and reducing poison use.",
+      "mn": "Үүрийг хамгаалж, хорын хэрэглээг багасгах."
+    },
+    {
+      "en": "International cooperation along the whole migration route.",
+      "mn": "Нүүдлийн замын дагуух орнуудын хамтын ажиллагаа."
+    }
+  ],
+  "photos": [
+    {
+      "file": "steppe-eagle-1.jpg",
+      "alt": {
+        "en": "A steppe eagle on the ground in Mangystau, Kazakhstan",
+        "mn": "Казахстаны Маңғыстау мужид газар дээр суусан тал бүргэд"
+      },
+      "position": "45% 50%"
+    },
+    {
+      "file": "steppe-eagle-2.jpg",
+      "alt": {
+        "en": "A young steppe eagle in flight over Nepal on migration",
+        "mn": "Нүүдлийн замдаа Балбын дээгүүр нисэж буй залуу тал бүргэд"
+      }
+    },
+    {
+      "file": "steppe-eagle-3.jpg",
+      "alt": {
+        "en": "A steppe eagle at its wintering grounds in Kerala, India",
+        "mn": "Өвөлждөг газар болох Энэтхэгийн Кералад байгаа тал бүргэд"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          89,
+          49.1
+        ],
+        [
+          97,
+          49.9
+        ],
+        [
+          106,
+          49.6
+        ],
+        [
+          114,
+          48.9
+        ],
+        [
+          119,
+          47.4
+        ],
+        [
+          115,
+          45.2
+        ],
+        [
+          108,
+          44.2
+        ],
+        [
+          100,
+          44.2
+        ],
+        [
+          93,
+          45.5
+        ]
+      ]
+    ]
+  }
+}

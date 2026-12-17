@@ -1,0 +1,177 @@
+{
+  "slug": "khulan",
+  "order": 6,
+  "featured": true,
+  "name": {
+    "en": "Khulan (Mongolian wild ass)",
+    "mn": "Хулан"
+  },
+  "scientificName": "Equus hemionus",
+  "category": "mammal",
+  "habitats": [
+    "gobi",
+    "steppe"
+  ],
+  "iucn": {
+    "status": "NT",
+    "year": 2015
+  },
+  "national": {
+    "status": "EN",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "value": "~42,000",
+    "year": "2015",
+    "source": {
+      "en": "IUCN Red List assessment",
+      "mn": "IUCN-ийн Улаан дансны үнэлгээ"
+    },
+    "verified": false
+  },
+  "short": {
+    "en": "A fast, sand-coloured wild ass of the Gobi — Mongolia holds the largest population on Earth.",
+    "mn": "Говийн хурдан, шаргал зүстэй зэрлэг илжиг — дэлхийн хамгийн том популяци Монголд бий."
+  },
+  "intro": {
+    "en": "The khulan, or Asiatic wild ass, is a fast, sand-coloured relative of the horse. Mongolia’s Gobi holds the largest population in the world. Khulan travel huge distances in search of grass and water, so open, unfenced landscapes are vital for their survival.",
+    "mn": "Хулан буюу Азийн зэрлэг илжиг нь адуутай ойр төрөл, хурдан, шаргал зүстэй амьтан. Дэлхийн хамгийн том популяци нь Монголын говьд байдаг. Хулан өвс, ус хайж асар хол зам туулдаг тул хашаа хайсгүй задгай нутаг түүний оршин тогтноход амин чухал."
+  },
+  "habitat": {
+    "en": "Desert steppe and semi-desert plains within reach of water.",
+    "mn": "Усанд ойр цөлөрхөг хээр, хагас цөлийн тал."
+  },
+  "distribution": {
+    "en": "Across the southern Gobi, from Great Gobi B in the west to Dornogovi in the east.",
+    "mn": "Өмнөд говиор баруунд Говийн их дархан газрын “Б” хэсгээс зүүнд Дорноговь хүртэл."
+  },
+  "diet": {
+    "en": "Grasses, herbs and shrubs. In dry periods it digs in dry riverbeds to reach water.",
+    "mn": "Өвс, ногоо, бут сөөг. Гандуу үед хуурай сайрыг ухаж ус гаргадаг."
+  },
+  "facts": [
+    {
+      "en": "Mongolia’s Gobi holds the world’s largest khulan population.",
+      "mn": "Дэлхийн хамгийн олон хулан Монголын говьд амьдардаг."
+    },
+    {
+      "en": "GPS-collared khulan have been tracked crossing the Trans-Mongolian Railway.",
+      "mn": "GPS хүзүүвчтэй хулан Трансмонголын төмөр замыг гатлахыг ажигласан."
+    },
+    {
+      "en": "Waterholes dug by khulan in dry riverbeds are also used by other desert animals.",
+      "mn": "Хуланы хуурай сайрт ухсан нүхний усыг говийн бусад амьтад ч ундаалдаг.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "Fenced railways and roads blocking long-distance movements.",
+      "mn": "Хашаатай төмөр зам, авто зам холын нүүдлийг хаах."
+    },
+    {
+      "en": "Poaching for meat.",
+      "mn": "Махны төлөө хулгайн ан хийх."
+    },
+    {
+      "en": "Competition with livestock and mines for scarce water.",
+      "mn": "Ховор усны төлөө мал, уурхайтай өрсөлдөх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Wildlife-friendly fences and crossings along railways and roads.",
+      "mn": "Төмөр зам, авто замын дагуу зэрлэг амьтанд ээлтэй хашаа, гарц бий болгох."
+    },
+    {
+      "en": "Ranger patrols against poaching.",
+      "mn": "Хулгайн ангийн эсрэг байгаль хамгаалагчийн эргүүл."
+    },
+    {
+      "en": "Keeping key water sources open to wildlife.",
+      "mn": "Гол усны эх үүсвэрүүдийг зэрлэг амьтанд нээлттэй байлгах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "khulan-1.jpg",
+      "alt": {
+        "en": "Three khulan at a waterhole in the evening light",
+        "mn": "Оройн гэрэлд усны эх дээр зогсох гурван хулан"
+      },
+      "position": "40% 60%"
+    },
+    {
+      "file": "khulan-2.jpg",
+      "alt": {
+        "en": "A khulan silhouetted on a ridge at sunset in Ömnögovi, Mongolia",
+        "mn": "Өмнөговьд нар жаргах үеэр толгодын орой дээр дүрс нь тодорсон хулан"
+      }
+    },
+    {
+      "file": "khulan-3.jpg",
+      "alt": {
+        "en": "Two khulan running in a fenced breeding enclosure near Ulaanbaatar",
+        "mn": "Улаанбаатарын ойролцоох үржүүлгийн хашаанд гүйж буй хоёр хулан"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          92.8,
+          45.6
+        ],
+        [
+          96,
+          45.5
+        ],
+        [
+          100,
+          45
+        ],
+        [
+          104,
+          44.8
+        ],
+        [
+          108,
+          44.6
+        ],
+        [
+          111,
+          44.3
+        ],
+        [
+          111.6,
+          43.2
+        ],
+        [
+          108,
+          42.5
+        ],
+        [
+          104,
+          41.8
+        ],
+        [
+          100,
+          42.2
+        ],
+        [
+          96,
+          42.5
+        ],
+        [
+          93,
+          43.6
+        ]
+      ]
+    ]
+  }
+}

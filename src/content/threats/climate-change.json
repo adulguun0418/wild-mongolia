@@ -1,0 +1,26 @@
+{
+  "order": 2,
+  "title": {
+    "en": "Climate change",
+    "mn": "Уур амьсгалын өөрчлөлт"
+  },
+  "text": {
+    "en": "Mongolia is warming faster than the global average. Springs and lakes are drying, and harsh dzud winters strike more often.",
+    "mn": "Монгол орон дэлхийн дунджаас хурдан дулаарч байна. Булаг шанд, нуур ширгэж, хатуу ширүүн зуд улам ойр ойрхон болж байна."
+  },
+  "species": [
+    "gobi-bear",
+    "wild-camel",
+    "saiga",
+    "white-naped-crane",
+    "reindeer",
+    "snow-leopard"
+  ],
+  "photo": {
+    "file": "threat-climate-1.jpg",
+    "alt": {
+      "en": "The Ulaan Tsutgalan waterfall dried up in June 2013, leaving only a pool",
+      "mn": "2013 оны 6-р сард ширгэж, зөвхөн тогтоол ус үлдсэн Улаан цутгалан хүрхрээ"
+    }
+  }
+}

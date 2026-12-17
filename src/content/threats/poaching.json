@@ -1,0 +1,27 @@
+{
+  "order": 3,
+  "title": {
+    "en": "Poaching and illegal wildlife trade",
+    "mn": "Хулгайн ан, зэрлэг амьтны хууль бус наймаа"
+  },
+  "text": {
+    "en": "Skins, bones, horns, musk and live falcons fetch high prices on illegal markets, driving hunting of species that cannot afford the losses.",
+    "mn": "Арьс, яс, эвэр, заар, амьд шонхор хар зах дээр өндөр үнэ хүрдэг тул хохирлоо нөхөх чадваргүй зүйлүүдийг агнах явдал гарсаар байна."
+  },
+  "species": [
+    "snow-leopard",
+    "musk-deer",
+    "saker-falcon",
+    "marmot",
+    "argali",
+    "khulan"
+  ],
+  "photo": {
+    "file": "threat-poaching-1.jpg",
+    "alt": {
+      "en": "Wildlife products seized by UK customs, including tiger and bear skins, on public display in London",
+      "mn": "Их Британийн гаалийн хураан авсан бар, баавгайн арьс зэрэг зэрлэг амьтны бүтээгдэхүүнийг Лондонд олон нийтэд үзүүлж буй нь"
+    },
+    "position": "50% 60%"
+  }
+}

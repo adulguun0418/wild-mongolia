@@ -1,0 +1,255 @@
+{
+  "slug": "argali",
+  "order": 7,
+  "featured": false,
+  "name": {
+    "en": "Argali",
+    "mn": "Аргаль"
+  },
+  "scientificName": "Ovis ammon",
+  "category": "mammal",
+  "habitats": [
+    "mountains",
+    "gobi",
+    "steppe"
+  ],
+  "iucn": {
+    "status": "NT",
+    "year": 2020
+  },
+  "national": {
+    "status": "EN",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "note": {
+      "en": "There is no reliable recent national estimate.",
+      "mn": "Сүүлийн үеийн найдвартай улсын хэмжээний тооцоо байхгүй."
+    },
+    "verified": false
+  },
+  "short": {
+    "en": "The world’s largest wild sheep, carrying massive spiralled horns across Mongolia’s mountains.",
+    "mn": "Асар том мушгиа эвэртэй, дэлхийн хамгийн том зэрлэг хонь."
+  },
+  "intro": {
+    "en": "Argali are the largest wild sheep in the world. Rams grow massive, spiralling horns, while ewes have smaller ones. In Mongolia they live in mountains and rocky hills from the Altai to the eastern Gobi, and they are one of the snow leopard’s main prey.",
+    "mn": "Аргаль бол дэлхийн хамгийн том зэрлэг хонь. Угалз нь асар том, мушгиа эвэртэй, хонь нь арай жижиг эвэртэй. Монголд Алтайгаас зүүн говь хүртэлх уул, хадат толгодоор амьдардаг бөгөөд цоохор ирвэсийн гол идэш тэжээлийн нэг."
+  },
+  "habitat": {
+    "en": "Mountain slopes, rolling hills and rocky outcrops with open grassland, often on gentler ground than ibex.",
+    "mn": "Уулын энгэр, долгиот толгод, задгай бэлчээртэй хадат хясаа; янгираас илүү налуу газар."
+  },
+  "distribution": {
+    "en": "The Mongolian Altai, Gobi Altai and Khangai mountains, with scattered populations in the Gobi and eastern hills such as Ikh Nart.",
+    "mn": "Монгол Алтай, Говь-Алтай, Хангайн нуруу, мөн говь болон Их Нарт зэрэг зүүн хэсгийн толгодоор тархай бутархай."
+  },
+  "diet": {
+    "en": "Grasses, sedges and herbs.",
+    "mn": "Өвс, улалж, ногоо."
+  },
+  "facts": [
+    {
+      "en": "The argali is the largest wild sheep in the world.",
+      "mn": "Аргаль бол дэлхийн хамгийн том зэрлэг хонь."
+    },
+    {
+      "en": "A long-term argali study in Ikh Nart Nature Reserve has followed radio-collared animals since the early 2000s.",
+      "mn": "Их Нартын байгалийн нөөц газарт 2000-аад оны эхнээс радио хүзүүвчтэй аргалийг урт хугацаанд судалж байна.",
+      "verified": false
+    },
+    {
+      "en": "Mongolia issues a small number of argali trophy-hunting permits each year, a practice that remains controversial.",
+      "mn": "Монгол улс жил бүр цөөн тооны аргалийн цомын агнуурын зөвшөөрөл олгодог бөгөөд энэ нь маргаантай хэвээр байна.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "Competition with livestock for the best pastures.",
+      "mn": "Шилдэг бэлчээрийн төлөө малтай өрсөлдөх."
+    },
+    {
+      "en": "Poaching.",
+      "mn": "Хулгайн ан."
+    },
+    {
+      "en": "Mining and infrastructure in mountain and hill habitat.",
+      "mn": "Уул, толгодын амьдрах орчинд уул уурхай, дэд бүтэц нэвтрэх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Better population surveys to set safe hunting and protection policy.",
+      "mn": "Агнуур, хамгааллын бодлогыг зөв тогтоохын тулд тооллогыг сайжруулах."
+    },
+    {
+      "en": "Community-managed reserves where herders benefit from healthy wildlife.",
+      "mn": "Зэрлэг амьтан олон байхаас малчид ашиг хүртдэг нөхөрлөлийн хамгаалалттай газар."
+    },
+    {
+      "en": "Anti-poaching patrols.",
+      "mn": "Хулгайн ангийн эсрэг эргүүл."
+    }
+  ],
+  "photos": [
+    {
+      "file": "argali-1.jpg",
+      "alt": {
+        "en": "A herd of argali on a ridge in the Tost protected area, South Gobi, Mongolia",
+        "mn": "Өмнөговийн Тостын хамгаалалттай газрын нуруун дээрх аргалийн сүрэг"
+      },
+      "position": "45% 50%"
+    },
+    {
+      "file": "argali-2.jpg",
+      "alt": {
+        "en": "An argali ram standing on top of a sandstone outcrop",
+        "mn": "Элсэн чулуун хясааны орой дээр зогсох угалз аргаль"
+      },
+      "position": "45% 30%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          87.7,
+          50
+        ],
+        [
+          89.5,
+          50.3
+        ],
+        [
+          91.5,
+          49.5
+        ],
+        [
+          93.5,
+          48
+        ],
+        [
+          96,
+          46.8
+        ],
+        [
+          99.5,
+          46
+        ],
+        [
+          102,
+          45.3
+        ],
+        [
+          101.8,
+          44.3
+        ],
+        [
+          99,
+          44.5
+        ],
+        [
+          96,
+          44.9
+        ],
+        [
+          93,
+          46
+        ],
+        [
+          90.5,
+          47.3
+        ],
+        [
+          88.5,
+          48.3
+        ],
+        [
+          87.7,
+          48.8
+        ]
+      ],
+      [
+        [
+          96,
+          48.9
+        ],
+        [
+          99.5,
+          48.6
+        ],
+        [
+          101,
+          47.6
+        ],
+        [
+          100.2,
+          46.7
+        ],
+        [
+          97,
+          47
+        ]
+      ],
+      [
+        [
+          102.5,
+          44
+        ],
+        [
+          105,
+          44.1
+        ],
+        [
+          105.2,
+          43.2
+        ],
+        [
+          102.7,
+          43.1
+        ]
+      ],
+      [
+        [
+          107.8,
+          46.1
+        ],
+        [
+          109.4,
+          46.1
+        ],
+        [
+          109.4,
+          45.3
+        ],
+        [
+          107.8,
+          45.3
+        ]
+      ],
+      [
+        [
+          110.5,
+          45.6
+        ],
+        [
+          112.5,
+          45.6
+        ],
+        [
+          112.5,
+          44.8
+        ],
+        [
+          110.5,
+          44.8
+        ]
+      ]
+    ]
+  }
+}

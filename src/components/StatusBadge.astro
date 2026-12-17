@@ -1,0 +1,66 @@
+---
+import { useT, type Lang } from '../i18n';
+
+interface Props {
+  status: 'CR' | 'EN' | 'VU' | 'NT' | 'LC' | 'NE' | 'DD';
+  lang: Lang;
+  /** Show the full category name next to the code */
+  label?: boolean;
+  /** Prefix e.g. "IUCN" */
+  prefix?: string;
+  size?: 's' | 'm';
+}
+const { status, lang, label = true, prefix, size = 'm' } = Astro.props;
+const t = useT(lang);
+const name = t(`status.${status}` as any);
+---
+
+<span class:list={['status', `status--${status.toLowerCase()}`, `status--${size}`]} title={label ? undefined : name}>
+  <span class="status__code">{prefix && <span class="status__prefix">{prefix}</span>}{status}</span>
+  {label ? <span class="status__name">{name}</span> : <span class="visually-hidden">{name}</span>}
+</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: stretch;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    white-space: nowrap;
+    background: rgb(23 26 23 / 0.78);
+    color: #f4f2ec;
+  }
+  .status--m {
+    font-size: 0.74rem;
+  }
+  .status__code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.45em 0.6em;
+    background: var(--st);
+    color: var(--st-fg, #fff);
+  }
+  .status__prefix {
+    font-weight: 500;
+    opacity: 0.85;
+  }
+  .status__name {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45em 0.7em;
+  }
+  .status--cr { --st: var(--st-cr); }
+  .status--en { --st: var(--st-en); }
+  .status--vu { --st: var(--st-vu); --st-fg: #1b1a12; }
+  .status--nt { --st: var(--st-nt); }
+  .status--lc { --st: var(--st-lc); }
+  .status--ne,
+  .status--dd { --st: var(--st-ne); }
+</style>

@@ -1,0 +1,167 @@
+{
+  "slug": "saker-falcon",
+  "order": 11,
+  "featured": false,
+  "name": {
+    "en": "Saker falcon",
+    "mn": "Идлэг шонхор"
+  },
+  "scientificName": "Falco cherrug",
+  "category": "bird",
+  "habitats": [
+    "steppe",
+    "gobi",
+    "mountains"
+  ],
+  "iucn": {
+    "status": "EN",
+    "year": 2021,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Birds",
+      "mn": "Монгол орны шувуудын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "A powerful falcon of the open steppe, prized by falconers around the world.",
+    "mn": "Задгай тал хээрийн хүчирхэг шонхор, дэлхийн шонхор шувуучдын эрхэмлэдэг шувуу."
+  },
+  "intro": {
+    "en": "The saker falcon is a large, fast falcon that hunts voles, pikas and other small mammals over open grassland. Mongolia holds one of its most important breeding populations. Trapping for the falconry trade and electrocution on power lines have both taken a heavy toll.",
+    "mn": "Идлэг шонхор бол задгай тал хээрт огдой, оготно болон бусад жижиг хөхтөн агнадаг том, хурдан шонхор юм. Монгол улс түүний хамгийн чухал үржлийн нутгийн нэг. Шонхор шувууны наймааны төлөө барих, цахилгааны шугамд цохиулах нь их хохирол учруулж байна."
+  },
+  "habitat": {
+    "en": "Open steppe, desert steppe and cliffs; it nests on rock ledges, in trees and on power poles.",
+    "mn": "Задгай тал хээр, цөлөрхөг хээр, хад цохио; хадны тавцан, мод, цахилгааны шон дээр үүрээ засдаг."
+  },
+  "distribution": {
+    "en": "Throughout Mongolia’s steppe and desert steppe.",
+    "mn": "Монголын тал хээр, цөлөрхөг хээр даяар."
+  },
+  "diet": {
+    "en": "Mainly voles, pikas and ground squirrels; also birds.",
+    "mn": "Гол төлөв огдой, оготно, зурам; мөн шувуу."
+  },
+  "facts": [
+    {
+      "en": "On the treeless steppe, thousands of artificial nests have been put up to give sakers safe places to breed.",
+      "mn": "Модгүй тал хээрт идлэг шонхорт аюулгүй үүрлэх боломж олгох зорилгоор олон мянган хиймэл үүр байрлуулсан.",
+      "verified": false
+    },
+    {
+      "en": "Electrocution on power poles kills many raptors on the steppe; safer pole designs can prevent it.",
+      "mn": "Тал хээрт цахилгааны шонд цохиулж олон махчин шувуу үхдэг; аюулгүй загварын шон үүнээс сэргийлж чадна."
+    },
+    {
+      "en": "Mongolia named the saker falcon its national bird in 2012.",
+      "mn": "Монгол улс 2012 онд идлэг шонхрыг үндэсний шувуугаа болгон тунхагласан.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "Illegal trapping for the falconry trade.",
+      "mn": "Шонхор шувууны наймааны төлөө хууль бусаар барих."
+    },
+    {
+      "en": "Electrocution on power lines.",
+      "mn": "Цахилгааны шугамд цохиулах."
+    },
+    {
+      "en": "Rodent poisons that also kill the birds that eat poisoned prey.",
+      "mn": "Мэрэгчдийн эсрэг хор хордсон идэш барьсан шувууг ч хөнөөх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Artificial nest sites on the open steppe.",
+      "mn": "Задгай тал хээрт хиймэл үүр байрлуулах."
+    },
+    {
+      "en": "Retrofitting dangerous power poles.",
+      "mn": "Аюултай цахилгааны шонг засварлаж, хамгаалалттай болгох."
+    },
+    {
+      "en": "Strict control of trade under CITES.",
+      "mn": "CITES-ийн дагуу худалдааг хатуу хянах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "saker-falcon-1.jpg",
+      "alt": {
+        "en": "A saker falcon in flight against a grey sky",
+        "mn": "Саарал тэнгэрт нисэж буй идлэг шонхор"
+      },
+      "position": "40% 40%"
+    },
+    {
+      "file": "saker-falcon-2.jpg",
+      "alt": {
+        "en": "A conservation worker fixing an artificial nest for saker falcons to an electricity pylon",
+        "mn": "Цахилгааны тулгуурт идлэг шонхорт зориулсан хиймэл үүр бэхэлж буй байгаль хамгаалагч"
+      },
+      "position": "50% 30%"
+    },
+    {
+      "file": "saker-falcon-3.jpg",
+      "alt": {
+        "en": "A saker falcon standing on snow with its prey, Czech Republic",
+        "mn": "Чехэд цасан дээр олзтойгоо зогсох идлэг шонхор"
+      },
+      "position": "55% 40%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          89,
+          48.6
+        ],
+        [
+          96,
+          49.6
+        ],
+        [
+          104,
+          49.6
+        ],
+        [
+          112,
+          48.9
+        ],
+        [
+          119,
+          47.6
+        ],
+        [
+          117,
+          45
+        ],
+        [
+          110,
+          43
+        ],
+        [
+          104,
+          42
+        ],
+        [
+          96,
+          42.8
+        ],
+        [
+          91,
+          45
+        ]
+      ]
+    ]
+  }
+}

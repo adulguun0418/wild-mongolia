@@ -1,0 +1,165 @@
+---
+import Photo from './Photo.astro';
+import StatusBadge from './StatusBadge.astro';
+import { useT, href, l, type Lang } from '../i18n';
+import type { Species } from '../lib/species';
+
+interface Props {
+  species: Species;
+  lang: Lang;
+  variant?: 'feature' | 'compact';
+  /** layout slot for the featured grid */
+  slot?: string;
+  index?: number;
+  sizes?: string;
+  headingLevel?: 'h3' | 'h4';
+}
+const { species: s, lang, variant = 'feature', index = 0, sizes, headingLevel = 'h3' } = Astro.props;
+const t = useT(lang);
+const photo = s.photos[0];
+const other = lang === 'mn' ? s.name.en : s.name.mn;
+const Heading = headingLevel;
+const url = href(lang, `/species/${s.slug}`);
+---
+
+<article
+  class:list={['card', `card--${variant}`]}
+  data-reveal
+  style={`--i:${index % 3}`}
+  data-status={s.iucn.status}
+  data-category={s.category}
+  data-habitats={s.habitats.join(' ')}
+>
+  <div class="card__media">
+    <Photo
+      file={photo?.file}
+      alt={photo ? photo.alt[lang] : l(s.name, lang)}
+      label={l(s.name, lang)}
+      lang={lang}
+      position={photo?.position}
+      sizes={sizes ?? (variant === 'feature' ? '(min-width: 1000px) 55vw, 100vw' : '(min-width: 1200px) 24vw, (min-width: 700px) 45vw, 100vw')}
+      widths={variant === 'feature' ? [480, 720, 1080, 1440] : [360, 560, 800]}
+      class="card__photo"
+    />
+    <div class="card__badge">
+      <StatusBadge status={s.iucn.status} lang={lang} prefix="IUCN" label={variant === 'feature'} size="s" />
+    </div>
+  </div>
+  <div class="card__body">
+    <Heading class="card__title display">
+      <a href={url} class="card__link">{l(s.name, lang)}</a>
+    </Heading>
+    <p class="card__names">
+      <span lang={lang === 'mn' ? 'en' : 'mn'}>{other}</span>
+      <span class="card__sep" aria-hidden="true">/</span>
+      <span class="sci">{s.scientificName}</span>
+    </p>
+    {variant === 'feature' && <p class="card__short">{l(s.short, lang)}</p>}
+    <span class="card__cta" aria-hidden="true">{t('featured.explore')} <span class="arrow">→</span></span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .card__media {
+    position: relative;
+    overflow: hidden;
+  }
+  .card__media :global(.card__photo) {
+    aspect-ratio: var(--card-aspect, 4 / 3);
+  }
+  .card__media :global(.card__photo .photo__img) {
+    transition: scale 1.4s var(--ease);
+  }
+  .card:hover .card__media :global(.photo__img),
+  .card:focus-within .card__media :global(.photo__img) {
+    scale: 1.06;
+  }
+  .card__badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    z-index: 4;
+  }
+  .card__body {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 1.15rem;
+  }
+  .card__title {
+    font-size: var(--step-2);
+    line-height: 1;
+  }
+  .card--compact .card__title {
+    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+  }
+  .card__link {
+    text-decoration: none;
+  }
+  /* Whole card is clickable; the credit link sits above it */
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .card__link:focus-visible {
+    outline: none;
+  }
+  .card:has(.card__link:focus-visible) {
+    outline: 2px solid var(--sand);
+    outline-offset: 6px;
+  }
+  .card__media :global(.photo) {
+    isolation: auto;
+  }
+  .card :global(.photo__credit) {
+    z-index: 5;
+  }
+  .card__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+  .card__names .sci {
+    font-family: var(--font-serif);
+  }
+  .card__sep {
+    opacity: 0.5;
+  }
+  .card__short {
+    max-width: 46ch;
+    font-size: 1rem;
+    line-height: 1.55;
+    opacity: 0.9;
+  }
+  .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+  .card--compact .card__cta {
+    color: var(--forest);
+  }
+  .card__cta .arrow {
+    transition: translate 0.35s var(--ease);
+  }
+  .card:hover .card__cta .arrow {
+    translate: 4px 0;
+  }
+</style>

@@ -1,0 +1,7 @@
+dist
+.astro
+node_modules
+.photo-cache
+src/data/*.geo.json
+src/data/photo-credits.json
+package-lock.json

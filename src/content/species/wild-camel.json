@@ -1,0 +1,145 @@
+{
+  "slug": "wild-camel",
+  "order": 3,
+  "featured": true,
+  "name": {
+    "en": "Wild Bactrian camel",
+    "mn": "Хавтгай"
+  },
+  "scientificName": "Camelus ferus",
+  "category": "mammal",
+  "habitats": [
+    "gobi"
+  ],
+  "iucn": {
+    "status": "CR",
+    "year": 2008
+  },
+  "national": {
+    "status": "CR",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "note": {
+      "en": "A rough figure of about 350 animals in Mongolia is cited by CMS; it needs confirmation.",
+      "mn": "CMS-ийн мэдээлэлд Монголд ойролцоогоор 350 толгой гэж дурдсан ч баталгаажуулах шаардлагатай."
+    },
+    "verified": false
+  },
+  "short": {
+    "en": "A desert survivor of the remote Gobi — and a different species from the domestic camel.",
+    "mn": "Алслагдсан говийн тэсвэрт оршин суугч — гэрийн тэмээнээс тусдаа зүйл."
+  },
+  "intro": {
+    "en": "The wild Bactrian camel is one of the most endangered large mammals in the world. It looks like a domestic camel but is a distinct species: leaner, with smaller, cone-shaped humps. In Mongolia it survives only in the remote south-western Gobi.",
+    "mn": "Хавтгай бол дэлхийн хамгийн ховордсон том хөхтөн амьтдын нэг. Гэрийн тэмээтэй төстэй ч тусдаа зүйл бөгөөд илүү туранхай, бөх нь жижиг, шовгор хэлбэртэй. Монголд зөвхөн алслагдсан баруун өмнөд говьд л үлджээ."
+  },
+  "habitat": {
+    "en": "Arid gravel plains, desert foothills and dry valleys, depending on scattered springs.",
+    "mn": "Хуурай хайрган тал, говийн уулын бэл, хуурай хөндий; тархай бутархай булаг шандаас хамааралтай."
+  },
+  "distribution": {
+    "en": "The Great Gobi A Strictly Protected Area and the surrounding Transaltai Gobi in south-western Mongolia.",
+    "mn": "Баруун өмнөд Монголын Говийн их дархан газрын “А” хэсэг болон түүний орчмын Алтайн өвөр говь."
+  },
+  "diet": {
+    "en": "Tough desert shrubs and grasses such as saxaul and tamarisk; it can drink brackish water from desert springs.",
+    "mn": "Заг, сухай зэрэг говийн хатуу бут сөөг, өвс; говийн шорвог устай булгаас ч ундаалж чаддаг."
+  },
+  "facts": [
+    {
+      "en": "It is a separate species from the domestic Bactrian camel, not its feral descendant.",
+      "mn": "Хавтгай бол гэрийн тэмээнээс тусдаа зүйл бөгөөд зэрлэгшсэн гэрийн тэмээ биш."
+    },
+    {
+      "en": "Individual home ranges in the Mongolian Gobi can exceed 12,000 km².",
+      "mn": "Монголын говьд нэг хавтгайн нутаглах талбай 12,000 км²-ээс давж болдог."
+    },
+    {
+      "en": "Wild camels are extremely shy and flee from people at great distances, which makes them hard to count.",
+      "mn": "Хавтгай маш үргэмтгий, хүнийг холоос хараад зугтдаг тул тоолоход хэцүү.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "Hybridisation with domestic camels.",
+      "mn": "Гэрийн тэмээтэй эрлийзжих."
+    },
+    {
+      "en": "Competition with livestock and people for scarce water.",
+      "mn": "Ховор усны төлөө мал, хүнтэй өрсөлдөх."
+    },
+    {
+      "en": "Illegal hunting.",
+      "mn": "Хууль бус агнуур."
+    },
+    {
+      "en": "Mining, roads and drought fragmenting the desert.",
+      "mn": "Уул уурхай, зам, ган гачиг говийн нутгийг хэсэгчлэх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Strict protection of Great Gobi A and its springs.",
+      "mn": "Говийн их дархан газрын “А” хэсэг, түүний булаг шандыг хатуу хамгаалах."
+    },
+    {
+      "en": "Keeping domestic camels out of wild camel range.",
+      "mn": "Гэрийн тэмээг хавтгайн нутаг руу оруулахгүй байх."
+    },
+    {
+      "en": "Better population surveys and a captive-breeding reserve population.",
+      "mn": "Тоо толгойн судалгааг сайжруулж, үржүүлгийн нөөц сүрэг бий болгох.",
+      "verified": false
+    }
+  ],
+  "photos": [
+    {
+      "file": "wild-camel-1.jpg",
+      "alt": {
+        "en": "Wild Bactrian camels at the Wild Camel Protection Foundation breeding centre in Mongolia",
+        "mn": "Монгол дахь Хавтгай хамгаалах сангийн (WCPF) үржүүлгийн төвд байгаа хавтгайнууд"
+      },
+      "position": "75% 60%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          94.5,
+          44.2
+        ],
+        [
+          96.5,
+          44.35
+        ],
+        [
+          98.5,
+          44.05
+        ],
+        [
+          100,
+          43.5
+        ],
+        [
+          99.6,
+          42.6
+        ],
+        [
+          97,
+          42.5
+        ],
+        [
+          95,
+          42.75
+        ]
+      ]
+    ]
+  }
+}

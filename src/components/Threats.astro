@@ -1,0 +1,149 @@
+---
+import Photo from './Photo.astro';
+import { useT, href, l, type Lang } from '../i18n';
+import type { Species, Threat } from '../lib/species';
+
+interface Props {
+  lang: Lang;
+  threats: Threat[];
+  species: Species[];
+}
+const { lang, threats, species } = Astro.props;
+const t = useT(lang);
+const bySlug = new Map(species.map((s) => [s.slug, s]));
+---
+
+<section id="threats" class="threats section theme-dark" data-nav-tone="dark" aria-labelledby="threats-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div class="threats-title">
+        <p class="eyebrow" data-reveal>{t('threats.eyebrow')}</p>
+        <h2 id="threats-title" class="display display--l" data-reveal style="--i:1">{t('threats.title')}</h2>
+      </div>
+      <p class="lead muted" data-reveal style="--i:2">{t('threats.text')}</p>
+    </header>
+
+    <ol role="list" class="threat-grid">
+      {
+        threats.map((th, i) => (
+          <li class="threat" data-reveal style={`--i:${i % 3}`}>
+            <Photo
+              file={th.photo?.file}
+              alt={th.photo ? th.photo.alt[lang] : l(th.title, lang)}
+              label={l(th.title, lang)}
+              lang={lang}
+              position={th.photo?.position}
+              sizes="(min-width: 1000px) 30vw, (min-width: 640px) 45vw, 100vw"
+              widths={[400, 640, 960]}
+              aspect={i % 3 === 1 ? '4 / 5' : '4 / 3'}
+              class="threat__photo"
+            />
+            <div class="threat__body">
+              <span class="threat__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="display display--s">{l(th.title, lang)}</h3>
+              <p>{l(th.text, lang)}</p>
+              <p class="threat__affects label">{t('threats.affects')}</p>
+              <ul role="list" class="threat__species">
+                {th.species
+                  .map((slug) => bySlug.get(slug))
+                  .filter(Boolean)
+                  .map((s) => (
+                    <li>
+                      <a href={href(lang, `/species/${s!.slug}`)}>{l(s!.name, lang)}</a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .threats-title {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .threat-grid {
+    display: grid;
+    gap: 3.5rem 2rem;
+  }
+  @media (min-width: 640px) {
+    .threat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .threat:nth-child(even) {
+      margin-top: 4rem;
+    }
+  }
+  @media (min-width: 1000px) {
+    .threat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4.5rem 2.5rem;
+    }
+    .threat:nth-child(even) {
+      margin-top: 0;
+    }
+    .threat:nth-child(3n + 2) {
+      margin-top: 5rem;
+    }
+  }
+  .threat :global(.threat__photo .photo__img) {
+    filter: saturate(0.85);
+    transition:
+      scale 1.4s var(--ease),
+      filter 0.8s var(--ease);
+  }
+  .threat:hover :global(.threat__photo .photo__img) {
+    scale: 1.05;
+    filter: saturate(1);
+  }
+  .threat__body {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .threat__num {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--sand);
+  }
+  .threat__body > p:not(.label) {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #d6d7cd;
+  }
+  .threat__affects {
+    margin-top: 0.5rem;
+    color: var(--olive);
+  }
+  .threat__species {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .threat__species a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid rgb(216 200 169 / 0.3);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  .threat__species a:hover {
+    background: var(--sand);
+    color: var(--coal);
+  }
+</style>

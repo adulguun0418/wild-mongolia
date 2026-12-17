@@ -1,0 +1,655 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import VerifyTag from '../../../components/VerifyTag.astro';
+import SpeciesCard from '../../../components/SpeciesCard.astro';
+import { useT, href, l, locales, type Lang } from '../../../i18n';
+import { getAllSpecies, relatedSpecies, type Species } from '../../../lib/species';
+import { getImage as findImage, getCredit } from '../../../lib/photos';
+
+export async function getStaticPaths() {
+  const all = await getAllSpecies();
+  return locales.flatMap((lang) => all.map((s) => ({ params: { lang, slug: s.slug }, props: { s, all } })));
+}
+
+interface Props {
+  s: Species;
+  all: Species[];
+}
+const { s, all } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const name = l(s.name, lang);
+const otherName = lang === 'mn' ? s.name.en : s.name.mn;
+const hero = s.photos[0];
+const gallery = s.photos.slice(1, 5);
+const related = relatedSpecies(all, s, 4);
+const heroImg = findImage(hero?.file);
+
+let preload;
+if (heroImg) {
+  const widths = [640, 960, 1280, 1920, 2560].filter((w) => w <= heroImg.width);
+  const img = await getImage({ src: heroImg, widths, format: 'avif' });
+  preload = { srcset: img.srcSet.attribute, sizes: '100vw', type: 'image/avif' };
+}
+
+const credits = s.photos.map((p) => ({ p, c: getCredit(p.file) })).filter((x) => x.c);
+const pop = s.population;
+const site = Astro.site!;
+const pageUrl = new URL(href(lang, `/species/${s.slug}`), site).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `${name} — ${s.scientificName}`,
+    description: l(s.short, lang),
+    inLanguage: lang,
+    url: pageUrl,
+    about: {
+      '@type': 'Taxon',
+      name: s.scientificName,
+      alternateName: [s.name.en, s.name.mn],
+      taxonRank: s.scientificName.split(' ').length > 2 ? 'subspecies' : 'species',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: t('site.name'), item: new URL(href(lang), site).href },
+      { '@type': 'ListItem', position: 2, name: t('nav.animals'), item: new URL(href(lang, '#directory'), site).href },
+      { '@type': 'ListItem', position: 3, name, item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('species.metaTitle', { name })}
+  description={`${l(s.short, lang)} ${s.scientificName}.`}
+  ogImage={heroImg}
+  preload={preload}
+  jsonLd={jsonLd}
+>
+  <section class="sp-hero theme-dark" data-hero data-nav-tone="dark">
+    <div class="sp-hero__media grain">
+      <Photo
+        file={hero?.file}
+        alt={hero ? hero.alt[lang] : name}
+        label={name}
+        lang={lang}
+        position={hero?.position}
+        priority
+        parallax
+        sizes="100vw"
+        widths={[640, 960, 1280, 1920, 2560]}
+        class="sp-hero__photo"
+      />
+    </div>
+    <div class="sp-hero__scrim" aria-hidden="true"></div>
+    <div class="sp-hero__content container on-photo">
+      <a class="sp-back" href={href(lang, '#directory')}>← {t('species.back')}</a>
+      <StatusBadge status={s.iucn.status} lang={lang} prefix="IUCN" />
+      <h1 class="display display--xl sp-hero__title">{name}</h1>
+      <p class="sp-hero__names">
+        <span lang={lang === 'mn' ? 'en' : 'mn'}>{otherName}</span>
+        <span aria-hidden="true">·</span>
+        <span class="sci">{s.scientificName}</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="facts theme-forest" data-nav-tone="dark" aria-labelledby="facts-title">
+    <div class="container">
+      <h2 id="facts-title" class="visually-hidden">{t('species.keyFacts')}</h2>
+      <dl class="facts__grid">
+        <div class="fact">
+          <dt class="label">{t('species.iucn')}</dt>
+          <dd>
+            <StatusBadge status={s.iucn.status} lang={lang} />
+            {s.iucn.year && <span class="fact__meta">{t('species.assessed', { year: s.iucn.year })}</span>}
+            {s.iucn.note && <span class="fact__note">{l(s.iucn.note, lang)}</span>}
+            {!s.iucn.verified && <VerifyTag lang={lang} />}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt class="label">{t('species.national')}</dt>
+          <dd>
+            {s.national.status ? <StatusBadge status={s.national.status} lang={lang} /> : <span class="fact__value fact__value--s">{t('species.nationalUnknown')}</span>}
+            <span class="fact__meta">{l(s.national.source, lang)}</span>
+            {!s.national.verified && <VerifyTag lang={lang} />}
+          </dd>
+        </div>
+        <div class="fact fact--pop">
+          <dt class="label">{t('species.population')}</dt>
+          <dd>
+            {
+              pop.value ? (
+                <span class="fact__value">{pop.value}</span>
+              ) : (
+                <span class="fact__value fact__value--s">{t('species.noEstimate')}</span>
+              )
+            }
+            {pop.range && <span class="fact__meta">{pop.range}</span>}
+            {pop.note && <span class="fact__note">{l(pop.note, lang)}</span>}
+            {
+              pop.source && (
+                <span class="fact__meta">
+                  {t('species.source')}: {l(pop.source, lang)}
+                  {pop.year && `, ${pop.year}`}
+                </span>
+              )
+            }
+            {!pop.verified && <VerifyTag lang={lang} />}
+          </dd>
+        </div>
+        <div class="fact">
+          <dt class="label">{t('species.category')}</dt>
+          <dd><span class="fact__value fact__value--s">{t(`category.${s.category}`)}</span></dd>
+        </div>
+        <div class="fact">
+          <dt class="label">{t('species.habitats')}</dt>
+          <dd>
+            <ul role="list" class="fact__tags">
+              {s.habitats.map((h) => <li><a href={href(lang, `/?habitat=${h}#directory`)}>{t(`habitat.${h}`)}</a></li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sp-intro section theme-light" data-nav-tone="light">
+    <div class="container sp-intro__grid">
+      <p class="sp-intro__lead" data-reveal>{l(s.intro, lang)}</p>
+      <div class="sp-cols">
+        <div data-reveal style="--i:0">
+          <h2 class="label sp-h">{t('species.habitat')}</h2>
+          <p>{l(s.habitat, lang)}</p>
+        </div>
+        <div data-reveal style="--i:1">
+          <h2 class="label sp-h">{t('species.distribution')}</h2>
+          <p>{l(s.distribution, lang)}</p>
+          <a class="link-arrow sp-maplink" href={href(lang, `/?map=${s.slug}#habitats`)}>
+            {t('species.onMap')} <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div data-reveal style="--i:2">
+          <h2 class="label sp-h">{t('species.diet')}</h2>
+          <p>{l(s.diet, lang)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-facts section theme-dark" data-nav-tone="dark" aria-labelledby="dyk">
+    <div class="container">
+      <p class="eyebrow" id="dyk" data-reveal>{t('species.facts')}</p>
+      <ol role="list" class="dyk">
+        {
+          s.facts.map((f, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="dyk__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <p>
+                {l(f, lang)} {!f.verified && <VerifyTag lang={lang} />}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sp-tp section theme-light" data-nav-tone="light">
+    <div class="container sp-tp__grid">
+      <div data-reveal>
+        <h2 class="display display--m">{t('species.threats')}</h2>
+        <ul role="list" class="tp-list tp-list--threat">
+          {s.threats.map((x) => <li>{l(x, lang)} {!x.verified && <VerifyTag lang={lang} />}</li>)}
+        </ul>
+      </div>
+      <div data-reveal style="--i:1">
+        <h2 class="display display--m">{t('species.protection')}</h2>
+        <ul role="list" class="tp-list tp-list--protect">
+          {s.protection.map((x) => <li>{l(x, lang)} {!x.verified && <VerifyTag lang={lang} />}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {
+    gallery.length > 0 && (
+      <section class="sp-gallery section theme-dark" data-nav-tone="dark" aria-labelledby="gallery-title">
+        <div class="container">
+          <h2 id="gallery-title" class="eyebrow">
+            {t('species.gallery')}
+          </h2>
+          <div class={`gallery gallery--${gallery.length}`}>
+            {gallery.map((p, i) => (
+              <div class="gallery__item" data-reveal style={`--i:${i}`}>
+                <Photo
+                  file={p.file}
+                  alt={p.alt[lang]}
+                  lang={lang}
+                  label={name}
+                  position={p.position}
+                  sizes="(min-width: 1000px) 50vw, 100vw"
+                  widths={[480, 800, 1200, 1600]}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sp-more section theme-light" data-nav-tone="light">
+    <div class="container">
+      {
+        related.length > 0 && (
+          <>
+            <h2 class="display display--m sp-more__title">{t('species.related')}</h2>
+            <ul role="list" class="related">
+              {related.map((r, i) => (
+                <li>
+                  <SpeciesCard species={r} lang={lang} variant="compact" index={i} headingLevel="h3" />
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
+      <a class="btn btn--dark sp-more__back" href={href(lang, '#directory')}>← {t('species.back')}</a>
+
+      {
+        credits.length > 0 && (
+          <div class="sp-credits">
+            <h2 class="label sp-h">{t('species.credits')}</h2>
+            <ul role="list">
+              {credits.map(({ p, c }) => (
+                <li>
+                  <span class="sp-credits__alt">{p.alt[lang]}</span> — {c!.author},{' '}
+                  {c!.licenseUrl ? (
+                    <a href={c!.licenseUrl} rel="license noopener" target="_blank">
+                      {c!.license}
+                    </a>
+                  ) : (
+                    c!.license
+                  )}
+                  ,{' '}
+                  <a href={c!.sourceUrl} rel="noopener" target="_blank">
+                    Wikimedia Commons
+                  </a>
+                  {c!.captive && <> ({t('photo.captive')})</>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sp-hero {
+    position: relative;
+    min-height: 88vh;
+    min-height: 88svh;
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    color: var(--white);
+  }
+  .sp-hero__media {
+    position: absolute;
+    inset: 0;
+  }
+  .sp-hero__media :global(.sp-hero__photo) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .sp-hero__media :global(.sp-hero__photo .photo__img) {
+    scale: 1.1;
+    translate: 0 var(--py, 0px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sp-hero__media :global(.sp-hero__photo .photo__img) {
+      animation: sp-zoom 2.4s var(--ease) both;
+    }
+    .sp-hero__content > * {
+      animation: sp-in 1s var(--ease) both;
+    }
+    .sp-hero__content > :nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    .sp-hero__content > :nth-child(3) {
+      animation-delay: 0.25s;
+    }
+    .sp-hero__content > :nth-child(4) {
+      animation-delay: 0.4s;
+    }
+  }
+  @keyframes sp-zoom {
+    from {
+      scale: 1.2;
+      opacity: 0.5;
+    }
+  }
+  @keyframes sp-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+    }
+  }
+  .sp-hero__media :global(.photo__credit) {
+    z-index: 5;
+  }
+  .sp-hero__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(0deg, rgb(10 12 10 / 0.88) 0%, rgb(10 12 10 / 0.3) 45%, rgb(10 12 10 / 0) 70%),
+      linear-gradient(180deg, rgb(10 12 10 / 0.45) 0%, rgb(10 12 10 / 0) 22%);
+  }
+  .sp-hero__content {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: start;
+    gap: 1.1rem;
+    padding-top: calc(var(--nav-h) + 3rem);
+    padding-bottom: clamp(3rem, 8vh, 5rem);
+  }
+  .sp-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .sp-back:hover {
+    color: var(--white);
+  }
+  .sp-hero__title {
+    max-width: 16ch;
+  }
+  .sp-hero__names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-family: var(--font-sans);
+    font-size: var(--step-1);
+    color: rgb(255 255 255 / 0.9);
+  }
+  .sp-hero__names .sci {
+    font-family: var(--font-serif);
+  }
+
+  /* Key facts */
+  .facts {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  .facts__grid {
+    display: grid;
+    gap: 2rem 2.5rem;
+  }
+  @media (min-width: 700px) {
+    .facts__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .facts__grid {
+      grid-template-columns: 1.1fr 1.1fr 1.3fr 0.6fr 0.9fr;
+    }
+  }
+  .fact {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(216 200 169 / 0.3);
+  }
+  .fact dt {
+    color: var(--sand);
+  }
+  .fact dd {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+  .fact__value {
+    font-family: var(--font-sans);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+  .fact__value--s {
+    font-size: var(--step-1);
+    font-stretch: 85%;
+    line-height: 1.15;
+  }
+  .fact__meta,
+  .fact__note {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #d0d2c3;
+  }
+  .fact__note {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+  }
+  .fact__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .fact__tags a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgb(216 200 169 / 0.4);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .fact__tags a:hover {
+    background: var(--sand);
+    color: var(--coal);
+  }
+
+  /* Intro */
+  .sp-intro__grid {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .sp-intro__lead {
+    max-width: 32ch;
+    font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.3rem);
+    line-height: 1.35;
+    font-weight: 420;
+  }
+  :global(html[lang='mn']) .sp-intro__lead {
+    max-width: 36ch;
+  }
+  .sp-cols {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  @media (min-width: 900px) {
+    .sp-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+  .sp-h {
+    margin-bottom: 0.9rem;
+    color: var(--olive-ink);
+  }
+  .sp-maplink {
+    margin-top: 1rem;
+    color: var(--forest);
+  }
+
+  /* Did you know */
+  .dyk {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+  @media (min-width: 900px) {
+    .dyk {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+    }
+  }
+  .dyk li {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(216 200 169 / 0.3);
+  }
+  .dyk__num {
+    font-family: var(--font-sans);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: var(--step-4);
+    line-height: 0.9;
+    color: var(--sand);
+  }
+  .dyk p {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  /* Threats / protection */
+  .sp-tp__grid {
+    display: grid;
+    gap: 4rem;
+  }
+  @media (min-width: 900px) {
+    .sp-tp__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5rem;
+    }
+  }
+  .tp-list {
+    margin-top: 2rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  .tp-list li {
+    position: relative;
+    padding: 1.1rem 0 1.1rem 2rem;
+    border-bottom: 1px solid rgb(23 26 23 / 0.15);
+  }
+  .tp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    width: 0.9rem;
+    height: 2px;
+  }
+  .tp-list--threat li::before {
+    background: var(--st-cr);
+  }
+  .tp-list--protect li::before {
+    background: var(--forest);
+  }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .gallery__item :global(.photo) {
+    height: 100%;
+  }
+  .gallery__item :global(.photo__frame) {
+    aspect-ratio: 3 / 2;
+  }
+  @media (min-width: 800px) {
+    .gallery {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .gallery--1 .gallery__item {
+      grid-column: 2 / 12;
+    }
+    .gallery--2 .gallery__item:nth-child(1) {
+      grid-column: 1 / 8;
+    }
+    .gallery--2 .gallery__item:nth-child(2) {
+      grid-column: 8 / 13;
+      margin-top: 4rem;
+    }
+    .gallery--2 .gallery__item:nth-child(2) :global(.photo__frame) {
+      aspect-ratio: 4 / 5;
+    }
+    .gallery--3 .gallery__item:nth-child(1) {
+      grid-column: 1 / 8;
+      grid-row: span 2;
+    }
+    .gallery--3 .gallery__item:nth-child(1) :global(.photo__frame) {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .gallery--3 .gallery__item:nth-child(n + 2) {
+      grid-column: 8 / 13;
+    }
+    .gallery--4 .gallery__item {
+      grid-column: span 6;
+    }
+  }
+
+  /* More */
+  .sp-more__title {
+    margin-bottom: 2.5rem;
+  }
+  .related {
+    display: grid;
+    gap: 3rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .sp-more__back {
+    margin-top: 4rem;
+  }
+  .sp-credits {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  .sp-credits li {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: #3b3e36;
+    overflow-wrap: anywhere;
+  }
+  .sp-credits li + li {
+    margin-top: 0.4rem;
+  }
+  .sp-credits a {
+    color: var(--forest);
+  }
+</style>

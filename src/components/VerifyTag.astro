@@ -1,0 +1,12 @@
+---
+import { useT, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+---
+
+<span class="verify-tag" title={t('species.toVerifyTitle')}>
+  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" stroke-width="1.3"></circle><path d="M5 2.6v3M5 6.9v.6" stroke="currentColor" stroke-width="1.3"></path></svg>
+  {t('species.toVerify')}
+</span>

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { useT, href, locales } from '../i18n';
+import { sitePhotos } from '../data/site-photos';
+import Photo from '../components/Photo.astro';
+
+const p = sitePhotos.gobi;
+---
+
+<BaseLayout lang="mn" title={useT('mn')('notFound.title')} noindex noAlternates>
+  <section class="nf theme-dark" data-hero data-nav-tone="dark">
+    <div class="nf__media">
+      <Photo file={p.file} alt={p.alt.mn} lang="mn" position={p.position} sizes="100vw" widths={[640, 1280, 1920]} class="nf__photo" priority />
+    </div>
+    <div class="nf__scrim" aria-hidden="true"></div>
+    <div class="nf__content container on-photo">
+      <p class="nf__code display" aria-hidden="true">404</p>
+      {
+        locales.map((lang, i) => {
+          const t = useT(lang);
+          return (
+            <div class="nf__block" lang={lang}>
+              {i === 0 ? <h1 class="display display--l">{t('notFound.title')}</h1> : <h2 class="display display--m">{t('notFound.title')}</h2>}
+              <p>{t('notFound.text')}</p>
+              <a class={i === 0 ? 'btn' : 'btn btn--ghost'} href={href(lang)}>
+                {t('notFound.cta')} <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    color: var(--white);
+  }
+  .nf__media,
+  .nf__media :global(.nf__photo) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+  .nf__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(10 12 10 / 0.85), rgb(10 12 10 / 0.45));
+  }
+  .nf__content {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 2.5rem;
+    padding-block: calc(var(--nav-h) + 3rem) 4rem;
+  }
+  .nf__code {
+    font-size: clamp(5rem, 18vw, 14rem);
+    line-height: 0.8;
+    color: var(--sand);
+  }
+  .nf__block {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 40rem;
+  }
+  .nf__block p {
+    font-size: var(--step-1);
+  }
+</style>

@@ -1,0 +1,74 @@
+---
+/** Typography check: Mongolian Cyrillic (Ө ө Ү ү) in every family, weight, width and style. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sample = 'ӨӨ өө ҮҮ үү Цоохор ирвэс Хөвсгөл Үнэгэн';
+const latin = 'Snow leopard · Khövsgöl · Przewalski’s horse';
+const weights = [300, 400, 500, 600, 700, 800, 900];
+const stretches = ['75%', '87.5%', '100%'];
+---
+
+<BaseLayout lang="mn" title="Typography check" noindex noAlternates>
+  <section class="tt section theme-light" data-nav-tone="light">
+    <div class="container">
+      <h1 class="display display--l">Үсгийн хэв шалгах / Typography check</h1>
+      <p class="lead">
+        Every line below must render Ө ө Ү ү from Noto (not a fallback font). Compare glyph shapes across rows — any
+        letter that looks different from its neighbours is a fallback.
+      </p>
+
+      <h2 class="label">Display — Noto Sans, uppercase</h2>
+      {stretches.map((s) => <p class="tt-line display" style={`font-stretch:${s}`}>{s} — {sample}</p>)}
+
+      <h2 class="label">Noto Sans Variable — weights × widths</h2>
+      {
+        stretches.map((s) =>
+          weights.map((w) => (
+            <p class="tt-line" style={`font-family:var(--font-sans);font-weight:${w};font-stretch:${s}`}>
+              <span class="tt-meta">
+                {w} / {s}
+              </span>{' '}
+              {sample} — {latin}
+            </p>
+          )),
+        )
+      }
+      <h2 class="label">Noto Sans Variable — italic</h2>
+      {weights.map((w) => <p class="tt-line" style={`font-family:var(--font-sans);font-weight:${w};font-style:italic`}><span class="tt-meta">{w} italic</span> {sample}</p>)}
+
+      <h2 class="label">Noto Serif Variable — weights</h2>
+      {weights.map((w) => <p class="tt-line" style={`font-family:var(--font-serif);font-weight:${w}`}><span class="tt-meta">{w}</span> {sample} — {latin}</p>)}
+      <h2 class="label">Noto Serif Variable — italic</h2>
+      {weights.map((w) => <p class="tt-line" style={`font-family:var(--font-serif);font-weight:${w};font-style:italic`}><span class="tt-meta">{w} italic</span> {sample}</p>)}
+
+      <h2 class="label">Fallback reference (system font — should look different)</h2>
+      <p class="tt-line" style="font-family: monospace">{sample}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tt {
+    padding-top: calc(var(--nav-h) + 4rem);
+  }
+  .tt h2 {
+    margin: 3rem 0 1rem;
+    color: var(--olive-ink);
+  }
+  .tt-line {
+    font-size: 1.6rem;
+    line-height: 1.4;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid rgb(23 26 23 / 0.08);
+  }
+  .tt-line.display {
+    font-size: 3rem;
+  }
+  .tt-meta {
+    display: inline-block;
+    min-width: 7rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--olive-ink);
+  }
+</style>

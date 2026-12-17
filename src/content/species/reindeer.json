@@ -1,0 +1,149 @@
+{
+  "slug": "reindeer",
+  "order": 14,
+  "featured": false,
+  "name": {
+    "en": "Reindeer",
+    "mn": "Цаа буга"
+  },
+  "scientificName": "Rangifer tarandus",
+  "category": "mammal",
+  "habitats": [
+    "taiga"
+  ],
+  "iucn": {
+    "status": "VU",
+    "year": 2016,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "note": {
+      "en": "Mostly herded by Dukha families in Khövsgöl; wild reindeer are rare in Mongolia.",
+      "mn": "Ихэнхийг нь Хөвсгөлийн цаатан (духа) өрхүүд малладаг; Монголд зэрлэг цаа буга ховор."
+    },
+    "verified": false
+  },
+  "short": {
+    "en": "The animal at the heart of Dukha life in the northern taiga.",
+    "mn": "Хойд тайгын цаатан иргэдийн амьдралын гол тулгуур болсон амьтан."
+  },
+  "intro": {
+    "en": "In Mongolia, reindeer live in the taiga of northern Khövsgöl, where Dukha (Tsaatan) families herd them for milk, transport and their whole way of life. Truly wild reindeer have become very rare here. Globally the species is listed as Vulnerable because many wild herds are shrinking.",
+    "mn": "Монголд цаа буга Хөвсгөлийн хойд тайгад амьдардаг бөгөөд цаатан (духа) өрхүүд түүнийг сүү, унаа болон амьдралын бүхий л хэрэгцээндээ зориулан маллаж ирсэн. Энд жинхэнэ зэрлэг цаа буга маш ховор болсон. Дэлхий дахинд олон зэрлэг сүрэг цөөрч буй тул энэ зүйлийг эмзэг ангилалд оруулсан."
+  },
+  "habitat": {
+    "en": "Cold taiga forest and alpine tundra rich in lichen.",
+    "mn": "Хаг ихтэй хүйтэн тайга, өндөр уулын тундр."
+  },
+  "distribution": {
+    "en": "The taiga of northern Khövsgöl province, especially around the Darkhad depression.",
+    "mn": "Хөвсгөл аймгийн хойд хэсгийн тайга, ялангуяа Дархадын хотгорын орчим."
+  },
+  "diet": {
+    "en": "Lichens (“reindeer moss”), plus grasses, sedges, leaves and mushrooms in summer.",
+    "mn": "Хаг (“цаа бугын хөвд”), зундаа өвс, улалж, навч, мөөг."
+  },
+  "facts": [
+    {
+      "en": "Both males and females grow antlers — unique among deer.",
+      "mn": "Эр, эм аль аль нь эвэртэй — бугын төрөлд цорын ганц ийм зүйл."
+    },
+    {
+      "en": "The Dukha are among the southernmost reindeer herders in the world.",
+      "mn": "Цаатнууд бол дэлхийн хамгийн өмнөд хэсэгт цаа буга маллагчдын нэг."
+    },
+    {
+      "en": "Reindeer can smell lichen under the snow and dig it out with their broad hooves.",
+      "mn": "Цаа буга цасан доорх хагийг үнэрлэж, өргөн туурайгаараа ухаж гаргадаг."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Small herds with little genetic diversity.",
+      "mn": "Сүрэг цөөн, удамшлын олон янз байдал бага."
+    },
+    {
+      "en": "Disease and limited veterinary care in remote taiga.",
+      "mn": "Алслагдсан тайгад өвчин гарах, мал эмнэлгийн үйлчилгээ хүрэлцээгүй."
+    },
+    {
+      "en": "Loss of lichen pastures to warming, fires and overuse.",
+      "mn": "Дулаарал, түймэр, хэт ашиглалтаас болж хагт бэлчээр багасах."
+    },
+    {
+      "en": "Poaching of the few remaining wild reindeer.",
+      "mn": "Цөөн үлдсэн зэрлэг цаа бугыг хулгайгаар агнах."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Veterinary support and new breeding animals for herder families.",
+      "mn": "Цаатан өрхүүдэд мал эмнэлгийн дэмжлэг үзүүлж, үржлийн шинэ мал нийлүүлэх."
+    },
+    {
+      "en": "Protecting taiga pastures and preventing fires.",
+      "mn": "Тайгын бэлчээрийг хамгаалж, түймрээс сэргийлэх."
+    },
+    {
+      "en": "Responsible, community-led tourism.",
+      "mn": "Нутгийн иргэд удирдсан хариуцлагатай аялал жуулчлал."
+    }
+  ],
+  "photos": [
+    {
+      "file": "reindeer-1.jpg",
+      "alt": {
+        "en": "A reindeer with large velvet antlers grazing in the larch taiga near Lake Khövsgöl",
+        "mn": "Хөвсгөл нуурын ойролцоох шинэсэн тайгад бэлчиж буй том хилэн эвэртэй цаа буга"
+      },
+      "position": "55% 55%"
+    },
+    {
+      "file": "reindeer-2.jpg",
+      "alt": {
+        "en": "A reindeer resting on the forest floor near Lake Khövsgöl",
+        "mn": "Хөвсгөл нуурын ойролцоо ойн хөрсөн дээр хэвтэж буй цаа буга"
+      }
+    },
+    {
+      "file": "reindeer-3.jpg",
+      "alt": {
+        "en": "White reindeer at a herders’ camp in the taiga near Lake Khövsgöl",
+        "mn": "Хөвсгөл нуурын ойролцоох тайгад малчдын хотонд байгаа цагаан цаа буганууд"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          98,
+          51.85
+        ],
+        [
+          99.8,
+          52.1
+        ],
+        [
+          100.3,
+          51
+        ],
+        [
+          99.2,
+          50.5
+        ],
+        [
+          98,
+          50.9
+        ]
+      ]
+    ]
+  }
+}

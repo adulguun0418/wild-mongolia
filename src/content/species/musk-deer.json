@@ -1,0 +1,182 @@
+{
+  "slug": "musk-deer",
+  "order": 9,
+  "featured": false,
+  "name": {
+    "en": "Siberian musk deer",
+    "mn": "Хүдэр"
+  },
+  "scientificName": "Moschus moschiferus",
+  "category": "mammal",
+  "habitats": [
+    "taiga",
+    "mountains"
+  ],
+  "iucn": {
+    "status": "VU",
+    "year": 2015,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "A small, tusked deer of the northern forests, hunted for its valuable musk.",
+    "mn": "Үнэт заарных нь төлөө агнагддаг, соёотой жижиг хойд ойн амьтан."
+  },
+  "intro": {
+    "en": "The Siberian musk deer is small and shy, and has no antlers. Instead, males grow long, curved upper canines that look like tusks. It lives in steep mountain forests and is threatened by poaching for the musk gland of males, used in traditional medicine and perfume.",
+    "mn": "Хүдэр бол эвэргүй, жижиг, үргэмтгий амьтан. Эвэрний оронд эр хүдэр урт, махир дээд соёотой байдаг. Эгц уулын ойд амьдардаг бөгөөд уламжлалт эм, үнэртэнд ашигладаг эр хүдрийн заарын төлөө хулгайн ан хийгдэж байгаа нь гол аюул болж байна."
+  },
+  "habitat": {
+    "en": "Steep, rocky mountain forests of larch, pine and Siberian pine, with a thick layer of moss and lichen.",
+    "mn": "Шинэс, нарс, хуш ургасан, хөвд хаг өтгөн, эгц хадат уулын ой."
+  },
+  "distribution": {
+    "en": "Northern forests: Khövsgöl, Khentii, the northern Khangai and forested parts of the Altai.",
+    "mn": "Хойд нутгийн ой: Хөвсгөл, Хэнтий, Хангайн хойд хэсэг, Алтайн ойт хэсэг."
+  },
+  "diet": {
+    "en": "Lichens, especially in winter, plus leaves, mosses, shoots and grasses.",
+    "mn": "Ялангуяа өвөлдөө хаг, мөн навч, хөвд, нахиа, өвс."
+  },
+  "facts": [
+    {
+      "en": "Males have tusk-like upper canines instead of antlers.",
+      "mn": "Эр хүдэр эвэргүй, оронд нь соёо шиг дээд шүдтэй."
+    },
+    {
+      "en": "Musk deer are not true deer: they belong to their own family, Moschidae.",
+      "mn": "Хүдэр жинхэнэ буганд хамаардаггүй — Moschidae гэдэг тусдаа овогт багтдаг."
+    },
+    {
+      "en": "Musk is one of the most valuable animal products in the world, which is what drives poaching.",
+      "mn": "Заар бол дэлхийн хамгийн үнэтэй амьтны гаралтай бүтээгдэхүүний нэг бөгөөд хулгайн ангийн гол шалтгаан."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Poaching with wire snares, which also kill other animals.",
+      "mn": "Бусад амьтныг ч хөнөөдөг утсан урхиар хулгайн ан хийх."
+    },
+    {
+      "en": "Forest fires and illegal logging.",
+      "mn": "Ойн түймэр, хууль бус мод бэлтгэл."
+    },
+    {
+      "en": "Illegal trade in musk across borders.",
+      "mn": "Заарыг хил дамнуулан хууль бусаар худалдаалах."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Ranger patrols that find and remove snares.",
+      "mn": "Урхи илрүүлж, устгах байгаль хамгаалагчийн эргүүл."
+    },
+    {
+      "en": "Stopping illegal musk trade at borders and markets.",
+      "mn": "Заарын хууль бус наймааг хил, зах дээр таслан зогсоох."
+    },
+    {
+      "en": "Preventing forest fires and protecting old-growth forest.",
+      "mn": "Ойн түймрээс урьдчилан сэргийлж, нас гүйцсэн ойг хамгаалах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "musk-deer-1.jpg",
+      "alt": {
+        "en": "A male Siberian musk deer showing its tusk-like upper canines, at Plzeň Zoo",
+        "mn": "Соёо шиг дээд шүд нь харагдаж буй эр хүдэр, Плзень хотын амьтны хүрээлэн"
+      },
+      "position": "45% 35%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          97.5,
+          52
+        ],
+        [
+          101,
+          51.9
+        ],
+        [
+          102.6,
+          50.6
+        ],
+        [
+          100.2,
+          49.6
+        ],
+        [
+          97.6,
+          50.4
+        ]
+      ],
+      [
+        [
+          106.5,
+          50.2
+        ],
+        [
+          111,
+          49.7
+        ],
+        [
+          110.6,
+          47.9
+        ],
+        [
+          107,
+          48.2
+        ]
+      ],
+      [
+        [
+          99,
+          48.9
+        ],
+        [
+          102.2,
+          48.8
+        ],
+        [
+          102,
+          47.6
+        ],
+        [
+          99.2,
+          47.6
+        ]
+      ],
+      [
+        [
+          88,
+          49.9
+        ],
+        [
+          90,
+          50.3
+        ],
+        [
+          90.5,
+          49.4
+        ],
+        [
+          88.3,
+          49
+        ]
+      ]
+    ]
+  }
+}

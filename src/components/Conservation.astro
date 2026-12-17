@@ -1,0 +1,234 @@
+---
+import Photo from './Photo.astro';
+import { useT, type Lang } from '../i18n';
+import { sitePhotos } from '../data/site-photos';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const pillars = ['protected', 'research', 'habitat', 'community', 'poaching'] as const;
+const orgs = [
+  { key: 'ministry', url: 'https://mecc.gov.mn/' },
+  { key: 'wwf', url: 'https://mongolia.panda.org/' },
+  { key: 'wcs', url: 'https://mongolia.wcs.org/' },
+  { key: 'slcf', url: null },
+  { key: 'hustai', url: 'https://www.hustai.mn/' },
+] as const;
+const p1 = sitePhotos.hustai;
+const p2 = sitePhotos.research;
+---
+
+<section id="conservation" class="cons section theme-light" data-nav-tone="light" aria-labelledby="cons-title">
+  <div class="container">
+    <div class="cons__top">
+      <div class="cons__head">
+        <p class="eyebrow" data-reveal>{t('conservation.eyebrow')}</p>
+        <h2 id="cons-title" class="display display--xl" data-reveal style="--i:1">{t('conservation.title')}</h2>
+        <p class="lead" data-reveal style="--i:2">{t('conservation.lead')}</p>
+      </div>
+      <div class="cons__photos">
+        <div class="cons__p1" data-reveal>
+          <Photo
+            file={p1.file}
+            alt={p1.alt[lang]}
+            lang={lang}
+            position={p1.position}
+            sizes="(min-width: 1000px) 40vw, 100vw"
+            widths={[480, 800, 1200]}
+            aspect="4 / 5"
+            parallax
+            class="cons__photo-main"
+          />
+        </div>
+        <div class="cons__p2" data-reveal style="--i:2">
+          <Photo
+            file={p2.file}
+            alt={p2.alt[lang]}
+            lang={lang}
+            position={p2.position}
+            sizes="(min-width: 1000px) 22vw, 60vw"
+            widths={[360, 560, 800]}
+            aspect="1 / 1"
+          />
+        </div>
+      </div>
+    </div>
+
+    <ol role="list" class="pillars">
+      {
+        pillars.map((k, i) => (
+          <li class="pillar" data-reveal style={`--i:${i}`}>
+            <span class="pillar__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="display display--s">{t(`conservation.pillars.${k}.title` as any)}</h3>
+            <p>{t(`conservation.pillars.${k}.text` as any)}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="orgs">
+      <div class="orgs__intro" data-reveal>
+        <h3 class="display display--m">{t('conservation.orgsTitle')}</h3>
+        <p class="muted">{t('conservation.orgsText')}</p>
+      </div>
+      <ul role="list" class="orgs__list">
+        {
+          orgs.map((o, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              {o.url ? (
+                <a href={o.url} rel="noopener" target="_blank">
+                  <span>{t(`conservation.orgs.${o.key}` as any)}</span>
+                  <span class="orgs__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ) : (
+                <span class="orgs__plain">{t(`conservation.orgs.${o.key}` as any)}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cons__top {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+  .cons__head {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .cons__head h2 {
+    max-width: 12ch;
+  }
+  :global(html[lang='mn']) .cons__head h2 {
+    font-size: var(--step-4);
+  }
+  .cons__photos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .cons__p1 {
+    grid-column: 1 / 6;
+  }
+  .cons__p1 :global(.photo__img) {
+    scale: 1.12;
+    translate: 0 var(--py, 0px);
+  }
+  .cons__p2 {
+    grid-column: 4 / 7;
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: -3rem;
+    position: relative;
+    z-index: 2;
+    border: 6px solid var(--paper);
+  }
+  @media (min-width: 1000px) {
+    .cons__top {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    .cons__photos {
+      margin-top: 4rem;
+    }
+  }
+
+  .pillars {
+    display: grid;
+    gap: 2.5rem 2rem;
+    margin-top: clamp(6rem, 10vw, 9rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  @media (min-width: 640px) {
+    .pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .pillars {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .pillar {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .pillar__num {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--olive-ink);
+  }
+  .pillar p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #3b3e36;
+  }
+
+  .orgs {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding: clamp(2rem, 4vw, 3.5rem);
+    background: var(--forest);
+    color: #eef0ea;
+  }
+  .orgs .muted {
+    color: #c9cbb8;
+  }
+  .orgs__intro {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  @media (min-width: 1000px) {
+    .orgs {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+    }
+  }
+  .orgs__list {
+    border-top: 1px solid rgb(216 200 169 / 0.25);
+  }
+  .orgs__list li {
+    border-bottom: 1px solid rgb(216 200 169 / 0.25);
+  }
+  .orgs__list a,
+  .orgs__plain {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 56px;
+    padding-block: 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 1.02rem;
+    font-weight: 560;
+    text-decoration: none;
+  }
+  .orgs__arrow {
+    color: var(--sand);
+    transition: translate 0.35s var(--ease);
+  }
+  .orgs__list a:hover .orgs__arrow {
+    translate: 3px -3px;
+  }
+  .orgs__list a:hover span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

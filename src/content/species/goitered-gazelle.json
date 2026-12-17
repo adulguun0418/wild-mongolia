@@ -1,0 +1,167 @@
+{
+  "slug": "goitered-gazelle",
+  "order": 8,
+  "featured": false,
+  "name": {
+    "en": "Goitered gazelle",
+    "mn": "Хар сүүлт зээр"
+  },
+  "scientificName": "Gazella subgutturosa",
+  "category": "mammal",
+  "habitats": [
+    "gobi",
+    "steppe"
+  ],
+  "iucn": {
+    "status": "VU",
+    "year": 2017,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "A slender desert gazelle, named for the swollen throat of males in the breeding season.",
+    "mn": "Ороо үедээ эр нь хоолой нь томордог, нарийхан биетэй говийн зээр."
+  },
+  "intro": {
+    "en": "The goitered gazelle — “black-tailed gazelle” in Mongolian — is a slender antelope of the Gobi. Males develop a swollen throat in the breeding season, which gives the species its English name. Unlike the Mongolian gazelle, it lives in small groups rather than vast herds.",
+    "mn": "Хар сүүлт зээр бол говийн нарийхан, хөнгөн гөрөөс. Ороо үедээ эр зээрийн хоолой томордог тул англиар “бахлууртай зээр” гэж нэрлэдэг. Цагаан зээрээс ялгаатай нь асар том сүргээр бус, жижиг бүлгээр амьдардаг."
+  },
+  "habitat": {
+    "en": "Desert and semi-desert plains, gravel slopes and dry valleys.",
+    "mn": "Цөл, хагас цөлийн тал, хайрган энгэр, хуурай хөндий."
+  },
+  "distribution": {
+    "en": "Across the Gobi and desert steppe of southern and western Mongolia.",
+    "mn": "Өмнөд болон баруун Монголын говь, цөлөрхөг хээрээр."
+  },
+  "diet": {
+    "en": "Grasses, herbs and shrubs; much of its water comes from plants.",
+    "mn": "Өвс, ногоо, бут сөөг; усныхаа ихэнхийг ургамлаас авдаг."
+  },
+  "facts": [
+    {
+      "en": "In the breeding season the male’s throat swells, like a goitre.",
+      "mn": "Ороо үед эр зээрийн хоолой бахлуур мэт томордог."
+    },
+    {
+      "en": "It can go long periods without drinking, getting moisture from the plants it eats.",
+      "mn": "Идсэн ургамлаасаа чийг авч, удаан хугацаанд усгүй тэсч чаддаг."
+    },
+    {
+      "en": "Its dark tail stands out sharply against its white rump.",
+      "mn": "Бараан сүүл нь цагаан ташаан дээр нь тод харагддаг."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Poaching for meat.",
+      "mn": "Махны төлөө хулгайн ан."
+    },
+    {
+      "en": "Competition with livestock for pasture and water.",
+      "mn": "Малтай бэлчээр, усны төлөө өрсөлдөх."
+    },
+    {
+      "en": "Habitat loss from mining and roads.",
+      "mn": "Уул уурхай, замын улмаас амьдрах орчин алдагдах."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Anti-poaching patrols in the Gobi.",
+      "mn": "Говьд хулгайн ангийн эсрэг эргүүл хийх."
+    },
+    {
+      "en": "Protected areas and open, unfenced landscapes.",
+      "mn": "Тусгай хамгаалалттай газар, хашаагүй задгай нутгийг хадгалах."
+    },
+    {
+      "en": "Keeping springs and wells accessible to wildlife.",
+      "mn": "Булаг, худгийг зэрлэг амьтанд нээлттэй байлгах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "goitered-gazelle-2.jpg",
+      "alt": {
+        "en": "A goitered gazelle trotting through desert shrubs in the Gobi, southern Mongolia",
+        "mn": "Өмнөд Монголын говьд бут сөөг дундуур гүйж буй хар сүүлт зээр"
+      },
+      "position": "40% 50%"
+    },
+    {
+      "file": "goitered-gazelle-1.jpg",
+      "alt": {
+        "en": "A female goitered gazelle in Shirvan National Park, Azerbaijan",
+        "mn": "Азербайжаны Ширваны үндэсний паркт байгаа эм хар сүүлт зээр"
+      },
+      "position": "50% 35%"
+    },
+    {
+      "file": "goitered-gazelle-3.jpg",
+      "alt": {
+        "en": "Goitered gazelles running across semi-desert in Altyn-Emel National Park, Kazakhstan",
+        "mn": "Казахстаны Алтын-Эмел үндэсний паркийн хагас цөлөөр гүйж буй хар сүүлт зээрүүд"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          90.8,
+          47.6
+        ],
+        [
+          95,
+          47.4
+        ],
+        [
+          99,
+          45.8
+        ],
+        [
+          104,
+          45.4
+        ],
+        [
+          110,
+          44.8
+        ],
+        [
+          113,
+          44.4
+        ],
+        [
+          112,
+          42.8
+        ],
+        [
+          106,
+          41.7
+        ],
+        [
+          100,
+          42.2
+        ],
+        [
+          95,
+          42.6
+        ],
+        [
+          91.5,
+          45
+        ]
+      ]
+    ]
+  }
+}

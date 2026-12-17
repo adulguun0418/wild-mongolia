@@ -1,0 +1,153 @@
+{
+  "slug": "gobi-bear",
+  "order": 2,
+  "featured": true,
+  "name": {
+    "en": "Gobi bear",
+    "mn": "Мазаалай"
+  },
+  "scientificName": "Ursus arctos gobiensis",
+  "category": "mammal",
+  "habitats": [
+    "gobi"
+  ],
+  "iucn": {
+    "status": "NE",
+    "year": 2017,
+    "note": {
+      "en": "Not assessed separately. The brown bear (Ursus arctos) as a whole is Least Concern (2017).",
+      "mn": "Тусад нь үнэлээгүй. Хүрэн баавгай (Ursus arctos) бүхэлдээ “Анхаарал багатай” (2017)."
+    }
+  },
+  "national": {
+    "status": "CR",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": true
+  },
+  "population": {
+    "value": "~31",
+    "year": "2021",
+    "source": {
+      "en": "Long-term genetic study, Ecosphere (2021)",
+      "mn": "Урт хугацааны генетикийн судалгаа, Ecosphere сэтгүүл (2021)"
+    },
+    "note": {
+      "en": "51 individual bears were identified genetically between 1996 and 2018.",
+      "mn": "1996–2018 онд генетикийн аргаар нийт 51 бодгалийг тодорхойлсон."
+    },
+    "verified": true
+  },
+  "short": {
+    "en": "One of the rarest bears on Earth, surviving only around a handful of desert oases.",
+    "mn": "Хэдхэн говийн баянбүрдийг түшиглэн амьдардаг, дэлхийн хамгийн ховор баавгайн нэг."
+  },
+  "intro": {
+    "en": "The Gobi bear is a small, desert-adapted brown bear found nowhere else in the world. Its entire population lives in the Great Gobi A Strictly Protected Area, moving between oases separated by long stretches of desert. Only a few dozen remain.",
+    "mn": "Мазаалай бол дэлхийд зөвхөн Монголд байдаг, говийн нөхцөлд дасан зохицсон жижиг биетэй хүрэн баавгай юм. Түүний бүх популяци Говийн их дархан газрын “А” хэсэгт амьдарч, хооронд нь урт цөл заглах баянбүрдүүдийн хооронд нүүдэллэдэг. Ердөө хэдэн арван бодгаль үлдсэн."
+  },
+  "habitat": {
+    "en": "Desert mountains, dry riverbeds and springs with sparse vegetation. It depends on oases for water and food.",
+    "mn": "Ургамал сийрэг говийн уулс, хуурай сайр, булаг шанд. Ус, хоол тэжээлээ баянбүрдээс олдог."
+  },
+  "distribution": {
+    "en": "Only in the Great Gobi A Strictly Protected Area in south-western Mongolia, around a small number of mountain oases.",
+    "mn": "Зөвхөн баруун өмнөд Монголын Говийн их дархан газрын “А” хэсэгт, цөөн хэдэн уулын баянбүрдийн орчимд."
+  },
+  "diet": {
+    "en": "Mostly plants — wild rhubarb roots, berries, grasses and shoots — plus insects and small rodents. Supplementary food is provided at feeding stations.",
+    "mn": "Гол төлөв ургамал — гишүүнэ (зэрлэг рашаан)-ий үндэс, жимс, өвс, нахиа — мөн шавьж, жижиг мэрэгч. Тэжээлийн цэгүүдэд нэмэлт тэжээл тавьдаг."
+  },
+  "facts": [
+    {
+      "en": "Great Gobi A, its only home, was established in 1975.",
+      "mn": "Түүний цорын ганц нутаг болох Говийн их дархан газрын “А” хэсгийг 1975 онд байгуулсан."
+    },
+    {
+      "en": "Scientists identified 51 individual bears from hair and scat samples collected between 1996 and 2018.",
+      "mn": "Эрдэмтэд 1996–2018 онд цуглуулсан үс, баасны дээжээр 51 бодгалийг тодорхойлжээ."
+    },
+    {
+      "en": "Supplementary feeding stations near waterholes help bears survive dry years.",
+      "mn": "Усны эх үүсвэрийн ойролцоох нэмэлт тэжээлийн цэгүүд гандуу жилүүдэд баавгайг амьд үлдэхэд тусалдаг."
+    }
+  ],
+  "threats": [
+    {
+      "en": "An extremely small, isolated population with low genetic diversity.",
+      "mn": "Тоо толгой маш цөөн, тусгаарлагдмал, удамшлын олон янз байдал бага."
+    },
+    {
+      "en": "Drought and drying springs as the climate warms.",
+      "mn": "Уур амьсгал дулаарахын хэрээр ган гачиг нэмэгдэж, булаг шанд ширгэх."
+    },
+    {
+      "en": "Pressure for mining and roads near the protected area.",
+      "mn": "Тусгай хамгаалалттай газрын ойролцоо уул уурхай, зам барих шахалт."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Keeping Great Gobi A strictly protected and free from mining.",
+      "mn": "Говийн их дархан газрын “А” хэсгийг хатуу хамгаалж, уул уурхайгаас ангид байлгах."
+    },
+    {
+      "en": "Protecting and restoring water at oases, and continuing supplementary feeding.",
+      "mn": "Баянбүрдийн усыг хамгаалж, сэргээх, нэмэлт тэжээлийг үргэлжлүүлэх."
+    },
+    {
+      "en": "Genetic monitoring and GPS collaring to follow every bear.",
+      "mn": "Генетикийн мониторинг, GPS хүзүүвчээр баавгай бүрийг хянах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "gobi-bear-1.jpg",
+      "alt": {
+        "en": "A Gobi bear lying on the desert ground, with a person standing behind it",
+        "mn": "Говийн хөрсөн дээр хэвтэж буй мазаалай, ард нь хүн зогсож байна"
+      },
+      "position": "40% 70%"
+    },
+    {
+      "file": "gobi-bear-2.jpg",
+      "alt": {
+        "en": "Writer Douglas H. Chadwick crouching beside a Gobi bear in the desert",
+        "mn": "Зохиолч Дуглас Х. Чадвик говьд мазаалайн дэргэд бөхийж байна"
+      },
+      "position": "50% 75%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          95.5,
+          43.9
+        ],
+        [
+          96.9,
+          44.05
+        ],
+        [
+          98,
+          43.65
+        ],
+        [
+          97.8,
+          42.85
+        ],
+        [
+          96.3,
+          42.7
+        ],
+        [
+          95.5,
+          43.1
+        ]
+      ]
+    ]
+  }
+}

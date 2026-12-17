@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useT, href, l, langStaticPaths, type Lang } from '../../i18n';
+import { credits, getImage as findImage } from '../../lib/photos';
+import { getAllSpecies } from '../../lib/species';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const species = await getAllSpecies();
+
+const groups = [
+  ...species.map((s) => ({ key: s.slug, title: l(s.name, lang), link: href(lang, `/species/${s.slug}`), items: credits.filter((c) => c.species === s.slug) })),
+  { key: 'other', title: t('credits.landscapes'), link: null, items: credits.filter((c) => !c.species) },
+].filter((g) => g.items.length);
+---
+
+<BaseLayout lang={lang} title={t('credits.metaTitle')} description={t('credits.intro')}>
+  <section class="credits-page section theme-light" data-nav-tone="light">
+    <div class="container">
+      <header class="cp-head">
+        <p class="eyebrow">{t('site.name')}</p>
+        <h1 class="display display--l">{t('credits.title')}</h1>
+        <p class="lead">{t('credits.intro')}</p>
+        <p class="muted">{t('credits.changes')}</p>
+      </header>
+
+      {
+        groups.map((g) => (
+          <section class="cp-group" aria-labelledby={`cg-${g.key}`}>
+            <h2 id={`cg-${g.key}`} class="display display--s">
+              {g.link ? <a href={g.link}>{g.title}</a> : g.title}
+            </h2>
+            <ul role="list" class="cp-list">
+              {g.items.map((c) => {
+                const img = findImage(c.file);
+                return (
+                  <li class="cp-item">
+                    {img ? (
+                      <Image src={img} alt="" width={240} height={160} fit="cover" class="cp-thumb" loading="lazy" />
+                    ) : (
+                      <span class="cp-thumb cp-thumb--empty" />
+                    )}
+                    <dl>
+                      <div>
+                        <dt>{t('credits.photo')}</dt>
+                        <dd>{c.title}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('credits.author')}</dt>
+                        <dd>{c.author}</dd>
+                      </div>
+                      <div>
+                        <dt>{t('credits.license')}</dt>
+                        <dd>
+                          {c.licenseUrl ? (
+                            <a href={c.licenseUrl} rel="license noopener" target="_blank">
+                              {c.license}
+                            </a>
+                          ) : (
+                            c.license
+                          )}
+                          {c.captive && <span class="muted"> · {t('photo.captive')}</span>}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>{t('credits.source')}</dt>
+                        <dd>
+                          <a href={c.sourceUrl} rel="noopener" target="_blank">
+                            {t('credits.view')}
+                          </a>
+                        </dd>
+                      </div>
+                    </dl>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+      {credits.length === 0 && <p class="muted">—</p>}
+      <p class="cp-map muted">{t('credits.mapData')}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .credits-page {
+    padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem));
+  }
+  .cp-head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
+    margin-bottom: 4rem;
+  }
+  .cp-group {
+    padding-block: 2.5rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  .cp-group h2 a {
+    text-decoration: none;
+  }
+  .cp-group h2 a:hover {
+    text-decoration: underline;
+  }
+  .cp-list {
+    display: grid;
+    gap: 1.5rem 2.5rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .cp-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cp-item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .cp-thumb {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    background: #ddd7c8;
+  }
+  .cp-item dl {
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .cp-item dl div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .cp-item dt {
+    color: var(--olive-ink);
+    font-weight: 600;
+  }
+  .cp-item a {
+    color: var(--forest);
+  }
+  .cp-map {
+    margin-top: 3rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

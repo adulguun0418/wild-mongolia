@@ -1,0 +1,52 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Intro from '../../components/Intro.astro';
+import Featured from '../../components/Featured.astro';
+import Directory from '../../components/Directory.astro';
+import HabitatMap from '../../components/HabitatMap.astro';
+import Threats from '../../components/Threats.astro';
+import Conservation from '../../components/Conservation.astro';
+import Closing from '../../components/Closing.astro';
+import { useT, href, langStaticPaths, type Lang } from '../../i18n';
+import { getAllSpecies, getThreats } from '../../lib/species';
+import { sitePhotos } from '../../data/site-photos';
+import { getImage as findImage } from '../../lib/photos';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const species = await getAllSpecies();
+const threats = await getThreats();
+
+const heroImg = findImage(sitePhotos.hero.file);
+let preload;
+if (heroImg) {
+  const widths = [640, 960, 1280, 1920, 2560].filter((w) => w <= heroImg.width);
+  const img = await getImage({ src: heroImg, widths, format: 'avif' });
+  preload = { srcset: img.srcSet.attribute, sizes: '100vw', type: 'image/avif' };
+}
+
+const site = Astro.site!;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: t('site.name'),
+  description: t('site.description'),
+  inLanguage: lang,
+  url: new URL(href(lang), site).href,
+};
+---
+
+<BaseLayout lang={lang} title={t('site.name')} ogImage={heroImg} preload={preload} jsonLd={jsonLd}>
+  <Hero lang={lang} photo={sitePhotos.hero} />
+  <Intro lang={lang} />
+  <Featured lang={lang} species={species} />
+  <Directory lang={lang} species={species} />
+  <HabitatMap lang={lang} species={species} />
+  <Threats lang={lang} threats={threats} species={species} />
+  <Conservation lang={lang} />
+  <Closing lang={lang} />
+</BaseLayout>

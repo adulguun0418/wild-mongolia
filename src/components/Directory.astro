@@ -1,0 +1,210 @@
+---
+import SpeciesCard from './SpeciesCard.astro';
+import { useT, type Lang } from '../i18n';
+import { statusOrder, type Species } from '../lib/species';
+import { habitatCodes } from '../content.config';
+
+interface Props {
+  lang: Lang;
+  species: Species[];
+}
+const { lang, species } = Astro.props;
+const t = useT(lang);
+
+const statuses = statusOrder.filter((s) => species.some((x) => x.iucn.status === s));
+const groups = [
+  { key: 'status', label: t('directory.status'), options: statuses.map((s) => ({ value: s, label: `${s} · ${t(`status.${s}` as any)}` })) },
+  { key: 'category', label: t('directory.category'), options: (['mammal', 'bird'] as const).map((c) => ({ value: c, label: t(`category.${c}`) })) },
+  { key: 'habitat', label: t('directory.habitat'), options: habitatCodes.map((h) => ({ value: h, label: t(`habitat.${h}`) })) },
+];
+---
+
+<section id="directory" class="directory section theme-light" data-nav-tone="light" aria-labelledby="directory-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div class="dir-title">
+        <p class="eyebrow" data-reveal>{t('directory.eyebrow')}</p>
+        <h2 id="directory-title" class="display display--l" data-reveal style="--i:1">{t('directory.title')}</h2>
+      </div>
+      <p class="lead muted" data-reveal style="--i:2">{t('directory.text')}</p>
+    </header>
+
+    <form
+      class="filters"
+      data-filters
+      aria-label={t('directory.filters')}
+      data-results={t('directory.results')}
+      data-results-one={t('directory.resultsOne')}
+    >
+      {
+        groups.map((g) => (
+          <fieldset class="filters__group">
+            <legend class="label">{g.label}</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name={g.key} value="" checked />
+                <span>{t('directory.all')}</span>
+              </label>
+              {g.options.map((o) => (
+                <label class="chip">
+                  <input type="radio" name={g.key} value={o.value} />
+                  <span>{o.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        ))
+      }
+      <div class="filters__bar">
+        <p class="filters__count" aria-live="polite" aria-atomic="true" data-count>
+          {t('directory.results', { count: species.length })}
+        </p>
+        <button type="reset" class="filters__clear" data-clear>{t('directory.clear')}</button>
+      </div>
+    </form>
+
+    <ul role="list" class="dir-grid" data-dir-list>
+      {
+        species.map((s, i) => (
+          <li data-item data-status={s.iucn.status} data-category={s.category} data-habitats={s.habitats.join(' ')}>
+            <SpeciesCard species={s} lang={lang} variant="compact" index={i} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="dir-empty" data-empty hidden>
+      <p class="display display--s">{t('directory.empty')}</p>
+      <p class="muted">{t('directory.emptyHint')}</p>
+      <button type="button" class="btn btn--dark" data-clear>{t('directory.clear')}</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/directory.ts';
+</script>
+
+<style>
+  .dir-title {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .filters {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+    border-block: 1px solid rgb(23 26 23 / 0.14);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 900px) {
+    .filters {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 3.5rem;
+    }
+    .filters__group:first-of-type,
+    .filters__bar {
+      grid-column: 1 / -1;
+    }
+  }
+  .filters__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .filters__group legend {
+    margin-bottom: 0.75rem;
+    padding: 0;
+    color: var(--olive-ink);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgb(23 26 23 / 0.25);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 520;
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease);
+  }
+  .chip:hover span {
+    border-color: var(--forest);
+  }
+  .chip input:checked + span {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: var(--paper);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--forest);
+    outline-offset: 2px;
+  }
+  .filters__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .filters__count {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+  .filters__clear {
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .filters__clear[disabled] {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .dir-grid {
+    display: grid;
+    gap: 3rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .dir-grid li[hidden] {
+    display: none;
+  }
+  .dir-empty {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding: 3rem 0;
+  }
+  .dir-empty[hidden] {
+    display: none;
+  }
+</style>

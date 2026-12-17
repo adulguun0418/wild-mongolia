@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/noto-sans/wdth.css';
+import '@fontsource-variable/noto-serif/wght.css';
+import '@fontsource-variable/noto-serif/wght-italic.css';
+import '../styles/global.css';
+
+import sansLatin from '@fontsource-variable/noto-sans/files/noto-sans-latin-wdth-normal.woff2?url';
+import sansCyr from '@fontsource-variable/noto-sans/files/noto-sans-cyrillic-wdth-normal.woff2?url';
+import sansCyrExt from '@fontsource-variable/noto-sans/files/noto-sans-cyrillic-ext-wdth-normal.woff2?url';
+import serifLatin from '@fontsource-variable/noto-serif/files/noto-serif-latin-wght-normal.woff2?url';
+import serifCyr from '@fontsource-variable/noto-serif/files/noto-serif-cyrillic-wght-normal.woff2?url';
+import serifCyrExt from '@fontsource-variable/noto-serif/files/noto-serif-cyrillic-ext-wght-normal.woff2?url';
+
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { useT, htmlLang, ogLocale, locales, switchLang, asset, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  ogImage?: ImageMetadata;
+  /** Preload the hero image (responsive srcset) */
+  preload?: { srcset: string; sizes: string; type: string };
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  /** Pages without language variants (404, dev pages) */
+  noAlternates?: boolean;
+}
+
+const { lang, title, description, ogImage, preload, jsonLd, noindex = false, noAlternates = false } = Astro.props;
+const t = useT(lang);
+const desc = description ?? t('site.description');
+const fullTitle = title === t('site.name') ? `${title} — ${t('site.tagline')}` : `${title} | ${t('site.name')}`;
+const site = Astro.site ?? new URL('https://wildmongolia.example');
+const canonical = new URL(Astro.url.pathname, site).href;
+
+const og = ogImage ? await getImage({ src: ogImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
+const ogUrl = og ? new URL(og.src, site).href : undefined;
+
+// Preload every font file the first screen needs, so they arrive together (one relayout, not one per file)
+const fontPreloads =
+  lang === 'mn' ? [sansLatin, sansCyr, sansCyrExt, serifLatin, serifCyr, serifCyrExt] : [sansLatin, serifLatin];
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {
+      !noAlternates &&
+        locales.map((l) => (
+          <link rel="alternate" hreflang={htmlLang[l]} href={new URL(switchLang(Astro.url.pathname, l), site).href} />
+        ))
+    }
+    {!noAlternates && <link rel="alternate" hreflang="x-default" href={new URL(switchLang(Astro.url.pathname, 'mn'), site).href} />}
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('/favicon.ico')} sizes="32x32" />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={asset('/sitemap-index.xml')} />
+    <meta name="theme-color" content="#171A17" />
+
+    {fontPreloads.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {preload && <link rel="preload" as="image" imagesrcset={preload.srcset} imagesizes={preload.sizes} type={preload.type} fetchpriority="high" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('site.name')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    {ogUrl && <meta property="og:image:width" content="1200" />}
+    {ogUrl && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('nav.skip')}</a>
+    <Nav lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "slug": "saiga",
+  "order": 4,
+  "featured": true,
+  "name": {
+    "en": "Mongolian saiga",
+    "mn": "Монгол бөхөн"
+  },
+  "scientificName": "Saiga tatarica mongolica",
+  "category": "mammal",
+  "habitats": [
+    "gobi",
+    "steppe"
+  ],
+  "iucn": {
+    "status": "NT",
+    "year": 2023,
+    "note": {
+      "en": "Category for the species Saiga tatarica. The category of the Mongolian subspecies is still to be confirmed.",
+      "mn": "Saiga tatarica зүйлийн ангилал. Монгол дэд зүйлийн ангиллыг баталгаажуулах шаардлагатай."
+    },
+    "verified": false
+  },
+  "national": {
+    "status": "EN",
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "value": "23,215",
+    "year": "October 2024",
+    "source": {
+      "en": "WWF-Mongolia monitoring",
+      "mn": "ДБХС Монгол (WWF-Mongolia)-ийн мониторинг"
+    },
+    "note": {
+      "en": "15,540 in November 2023; a low of about 750 in 2003.",
+      "mn": "2023 оны 11-р сард 15,540; 2003 онд хамгийн бага буюу ойролцоогоор 750 байсан."
+    },
+    "verified": true
+  },
+  "short": {
+    "en": "A big-nosed desert antelope that has bounced back from the brink in western Mongolia.",
+    "mn": "Баруун Монголд устах ирмэгээс эргэн сэргэж буй, том хамартай говийн гөрөөс."
+  },
+  "intro": {
+    "en": "The Mongolian saiga is a small antelope with a large, flexible nose that filters dust and helps warm cold air. It lives only in western Mongolia. After falling to about 750 animals in 2003, numbers have recovered strongly — but disease and harsh winters can still cause sudden crashes.",
+    "mn": "Монгол бөхөн бол тоос шүүж, хүйтэн агаарыг дулаацуулахад тусалдаг том, уян хамартай жижиг гөрөөс юм. Зөвхөн баруун Монголд амьдардаг. 2003 онд 750 орчим толгой болж цөөрсний дараа тоо толгой нь эрчимтэй өссөн ч өвчин, хатуу ширүүн өвөл гэнэтийн хорогдол дагуулсаар байна."
+  },
+  "habitat": {
+    "en": "Flat desert steppe and semi-desert basins with sparse grasses and shrubs.",
+    "mn": "Өвс, бут сөөг сийрэг ургадаг тэгш цөлөрхөг хээр, хагас цөлийн хотгор."
+  },
+  "distribution": {
+    "en": "Western Mongolia: mainly the Shargyn Gobi, Khuisiin Gobi and Mankhan areas of Govi-Altai and Khovd provinces.",
+    "mn": "Баруун Монгол: гол төлөв Говь-Алтай, Ховд аймгийн Шаргын говь, Хүйсийн говь, Манхан орчим."
+  },
+  "diet": {
+    "en": "Grasses, herbs and salt-tolerant shrubs. It gets much of its water from plants.",
+    "mn": "Өвс, ногоо, давсанд тэсвэртэй бут сөөг. Усныхаа ихэнхийг ургамлаас авдаг."
+  },
+  "facts": [
+    {
+      "en": "A virus spread from livestock killed a large share of the population in 2016–2017.",
+      "mn": "2016–2017 онд малаас халдсан вирусийн улмаас популяцийн нэлээд хэсэг үхсэн."
+    },
+    {
+      "en": "Numbers grew from about 750 in 2003 to 23,215 in October 2024.",
+      "mn": "Тоо толгой 2003 оны 750 орчмоос 2024 оны 10-р сард 23,215 болж өссөн."
+    },
+    {
+      "en": "No saiga poaching cases have been reported in Mongolia since 2018.",
+      "mn": "2018 оноос хойш Монголд бөхөнгийн хулгайн агнуурын хэрэг бүртгэгдээгүй."
+    }
+  ],
+  "threats": [
+    {
+      "en": "Diseases passed on from livestock, such as the 2016–2017 outbreak.",
+      "mn": "2016–2017 оны дэгдэлт шиг малаас халдах өвчин."
+    },
+    {
+      "en": "Harsh winters (dzud) and drought.",
+      "mn": "Зуд, ган."
+    },
+    {
+      "en": "Competition with growing livestock herds for pasture and water.",
+      "mn": "Өсөн нэмэгдэж буй малтай бэлчээр, усны төлөө өрсөлдөх."
+    },
+    {
+      "en": "Fences and roads blocking seasonal movements.",
+      "mn": "Хашаа, зам улирлын нүүдлийг хаах."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Protecting core areas such as the Sharga and Mankhan nature reserves.",
+      "mn": "Шарга, Манханы байгалийн нөөц газар зэрэг гол нутгийг хамгаалах.",
+      "verified": false
+    },
+    {
+      "en": "Disease control in livestock that share saiga pastures.",
+      "mn": "Бөхөнтэй бэлчээр хуваалцдаг малын өвчнөөс урьдчилан сэргийлэх."
+    },
+    {
+      "en": "Community rangers and regular population monitoring.",
+      "mn": "Нөхөрлөлийн байгаль хамгаалагч, тогтмол тооллого, мониторинг."
+    }
+  ],
+  "photos": [
+    {
+      "file": "saiga-1.jpg",
+      "alt": {
+        "en": "A male saiga with ridged horns standing in tall grass in Kazakhstan",
+        "mn": "Казахстанд өндөр өвсөн дунд зогсох, үелсэн эвэртэй эр бөхөн"
+      },
+      "position": "62% 45%"
+    },
+    {
+      "file": "saiga-2.jpg",
+      "alt": {
+        "en": "A saiga mother nursing her calf on the steppe in Kazakhstan",
+        "mn": "Казахстаны тал хээрт тугалаа хөхүүлж буй бөхөн"
+      },
+      "position": "60% 50%"
+    },
+    {
+      "file": "saiga-3.jpg",
+      "alt": {
+        "en": "A large saiga herd during the calving season in the Altyn Dala reserve, Kazakhstan",
+        "mn": "Казахстаны Алтын Дала нөөц газарт төллөх үеийн бөхөнгийн том сүрэг"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          93,
+          47.9
+        ],
+        [
+          94.8,
+          48.15
+        ],
+        [
+          96.6,
+          47
+        ],
+        [
+          96.8,
+          46.1
+        ],
+        [
+          95.2,
+          45.9
+        ],
+        [
+          93.6,
+          46.6
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "order": 4,
+  "title": {
+    "en": "Mining and infrastructure",
+    "mn": "Уул уурхай, дэд бүтэц"
+  },
+  "text": {
+    "en": "Mines, roads, railways and fences cut through migration routes and use scarce water in the Gobi.",
+    "mn": "Уурхай, авто зам, төмөр зам, хашаа нүүдлийн замыг огтолж, говийн ховор усыг ашигладаг."
+  },
+  "species": [
+    "khulan",
+    "wild-camel",
+    "goitered-gazelle",
+    "argali",
+    "snow-leopard",
+    "gobi-bear"
+  ],
+  "photo": {
+    "file": "threat-mining-1.jpg",
+    "alt": {
+      "en": "A blast in the open-pit copper mine at Erdenet, Orkhon province",
+      "mn": "Орхон аймгийн Эрдэнэтийн ил уурхайд хийсэн тэсэлгээ"
+    }
+  }
+}

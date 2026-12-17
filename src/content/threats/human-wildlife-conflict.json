@@ -1,0 +1,24 @@
+{
+  "order": 5,
+  "title": {
+    "en": "Human–wildlife conflict",
+    "mn": "Хүн ба зэрлэг амьтны зөрчил"
+  },
+  "text": {
+    "en": "When predators take livestock, herders lose income — and some retaliate. Raptors also die on power lines across the treeless steppe.",
+    "mn": "Махчин амьтан малд халдахад малчид хохирч, зарим нь хариу авдаг. Модгүй тал хээрт махчин шувууд цахилгааны шугамд цохиулж үхдэг."
+  },
+  "species": [
+    "snow-leopard",
+    "saker-falcon",
+    "steppe-eagle"
+  ],
+  "photo": {
+    "file": "threat-conflict-1.jpg",
+    "alt": {
+      "en": "A herder on horseback driving goats and sheep across a mountain pasture",
+      "mn": "Уулын бэлчээрээр ямаа, хонио туун явах морьтой малчин"
+    },
+    "position": "30% 60%"
+  }
+}

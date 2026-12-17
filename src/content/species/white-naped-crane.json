@@ -1,0 +1,151 @@
+{
+  "slug": "white-naped-crane",
+  "order": 13,
+  "featured": false,
+  "name": {
+    "en": "White-naped crane",
+    "mn": "Цэн тогоруу"
+  },
+  "scientificName": "Antigone vipio",
+  "category": "bird",
+  "habitats": [
+    "wetlands",
+    "steppe"
+  ],
+  "iucn": {
+    "status": "VU",
+    "year": 2018,
+    "verified": false
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Birds",
+      "mn": "Монгол орны шувуудын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "verified": false
+  },
+  "short": {
+    "en": "An elegant crane that breeds in the river valleys and wetlands of north-eastern Mongolia.",
+    "mn": "Зүүн хойд Монголын голын хөндий, намгархаг газарт үрждэг гоолиг тогоруу."
+  },
+  "intro": {
+    "en": "The white-naped crane is a tall grey crane with a red face and a white stripe down the back of its neck. It breeds in wetlands of Mongolia, north-east China and Russia, and winters in China, Korea and Japan. Drainage and drought in its breeding wetlands are major threats.",
+    "mn": "Цэн тогоруу нь улаан нүүртэй, хүзүүний ар талаар нь цагаан судал гүйсэн өндөр саарал тогоруу юм. Монгол, Хятадын зүүн хойд хэсэг, Оросын намгархаг газарт үржиж, Хятад, Солонгос, Японд өвөлждөг. Үржлийн нутгийн намаг ширгэх, хатах нь түүнд томоохон аюул учруулж байна."
+  },
+  "habitat": {
+    "en": "Wet meadows, marshes and river valleys in steppe and forest-steppe.",
+    "mn": "Тал болон ойт хээрийн чийглэг нуга, намаг, голын хөндий."
+  },
+  "distribution": {
+    "en": "North-eastern Mongolia, including the Onon, Ulz and Khalkh river basins and wetlands of Khentii and Dornod.",
+    "mn": "Зүүн хойд Монгол, түүний дотор Онон, Улз, Халх голын сав газар, Хэнтий, Дорнодын намгархаг газар."
+  },
+  "diet": {
+    "en": "Roots, tubers and seeds, plus insects, frogs and other small animals.",
+    "mn": "Үндэс, булцуу, үр, мөн шавьж, мэлхий болон бусад жижиг амьтад."
+  },
+  "facts": [
+    {
+      "en": "Pairs perform loud duets and dancing displays.",
+      "mn": "Хос тогоруу чанга дуугаар хамтран дуулж, бүжиглэдэг."
+    },
+    {
+      "en": "Many white-naped cranes winter on Japan’s Izumi plain, thousands of kilometres from Mongolia.",
+      "mn": "Олон цэн тогоруу Монголоос мянга мянган километрийн зайтай Японы Изүми талд өвөлждөг."
+    },
+    {
+      "en": "The Khurkh valley in Khentii has a long-running bird-ringing station where cranes are studied.",
+      "mn": "Хэнтийн Хурхын хөндийд тогоруу судалдаг олон жилийн түүхтэй шувуу цагиргалах станц бий.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "Drying and drainage of breeding wetlands.",
+      "mn": "Үржлийн намгархаг газар ширгэх, хатаах."
+    },
+    {
+      "en": "Spring fires in wet meadows.",
+      "mn": "Чийглэг нугад гардаг хаврын түймэр."
+    },
+    {
+      "en": "Disturbance from livestock and people at nests.",
+      "mn": "Үүрний ойролцоо мал, хүний үймээн."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Protecting and restoring wetlands.",
+      "mn": "Намгархаг газрыг хамгаалж, нөхөн сэргээх."
+    },
+    {
+      "en": "Fire prevention in breeding areas.",
+      "mn": "Үржлийн нутагт түймрээс урьдчилан сэргийлэх."
+    },
+    {
+      "en": "Flyway cooperation with China, Korea, Japan and Russia.",
+      "mn": "Хятад, Солонгос, Япон, Оростой нүүдлийн замын хамтын ажиллагаа."
+    }
+  ],
+  "photos": [
+    {
+      "file": "white-naped-crane-1.jpg",
+      "alt": {
+        "en": "A white-naped crane taking off from a wet field in Saijō, Japan, where it winters",
+        "mn": "Өвөлждөг газар болох Японы Сайжёд нойтон талбайгаас хөөрч буй цэн тогоруу"
+      },
+      "position": "45% 50%"
+    },
+    {
+      "file": "white-naped-crane-2.jpg",
+      "alt": {
+        "en": "White-naped cranes flying over bare hills",
+        "mn": "Нүцгэн толгод дээгүүр нисэж буй цэн тогоорууд"
+      }
+    },
+    {
+      "file": "white-naped-crane-3.jpg",
+      "alt": {
+        "en": "A group of white-naped cranes in a dry field in South Korea",
+        "mn": "Өмнөд Солонгост хуурай талбайд байгаа цэн тогоорууд"
+      }
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          109.5,
+          49.3
+        ],
+        [
+          112.5,
+          50.1
+        ],
+        [
+          116,
+          50
+        ],
+        [
+          118.2,
+          48.6
+        ],
+        [
+          116.5,
+          47.5
+        ],
+        [
+          113,
+          48.2
+        ],
+        [
+          110,
+          47.9
+        ]
+      ]
+    ]
+  }
+}

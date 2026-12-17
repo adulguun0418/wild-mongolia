@@ -1,0 +1,162 @@
+---
+import Logo from './Logo.astro';
+import { useT, href, locales, switchLang, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+const path = Astro.url.pathname;
+const links = [
+  { label: t('nav.home'), href: href(lang) },
+  { label: t('nav.animals'), href: href(lang, '#wildlife') },
+  { label: t('nav.habitats'), href: href(lang, '#habitats') },
+  { label: t('nav.conservation'), href: href(lang, '#conservation') },
+  { label: t('nav.about'), href: href(lang, '/about') },
+  { label: t('footer.credits'), href: href(lang, '/credits') },
+];
+---
+
+<footer class="footer theme-dark" data-nav-tone="dark">
+  <div class="container">
+    <p class="footer__message display display--l">{t('footer.message')}</p>
+
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href={href(lang)} aria-label={t('site.home')} class="footer__logo"><Logo size="l" /></a>
+        <p class="footer__tagline label">{t('site.tagline')}</p>
+        <p class="muted">{t('footer.description')}</p>
+      </div>
+
+      <nav aria-label={t('footer.explore')}>
+        <h2 class="label footer__h">{t('footer.explore')}</h2>
+        <ul role="list" class="footer__links">
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+        <div class="footer__lang" role="group" aria-label={t('nav.language')}>
+          {
+            locales.map((l) => (
+              <a href={switchLang(path, l)} hreflang={l} lang={l} data-lang-link aria-current={l === lang ? 'true' : undefined}>
+                {l === 'mn' ? 'Монгол' : 'English'}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+
+      <div class="footer__data">
+        <h2 class="label footer__h">{t('footer.dataTitle')}</h2>
+        <p class="muted">{t('footer.dataNote')}</p>
+        <p class="muted">
+          {t('footer.photos')} <a href={href(lang, '/credits')}>{t('footer.credits')}</a>
+        </p>
+        <p class="muted">{t('footer.map')}</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>{t('footer.copyright', { year })}</p>
+      <p>{t('site.tagline')}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(4rem, 8vw, 7rem) 2rem;
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .footer .footer__message {
+    max-width: 16ch;
+    font-size: var(--step-4);
+    line-height: 0.98;
+    color: var(--sand);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .footer__grid {
+    display: grid;
+    gap: 3rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+  @media (min-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1.1fr 0.8fr 1.3fr;
+      gap: 4rem;
+    }
+  }
+  .footer__brand {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+  .footer__logo {
+    text-decoration: none;
+    justify-self: start;
+  }
+  .footer__tagline {
+    color: var(--sand);
+  }
+  .footer p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .footer__h {
+    margin-bottom: 1rem;
+    color: var(--olive);
+  }
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+  .footer__links a:hover {
+    color: var(--sand);
+  }
+  .footer__lang {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .footer__lang a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+  .footer__lang a[aria-current] {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--coal);
+  }
+  .footer__data {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+  }
+  .footer__data a {
+    color: var(--sand);
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--olive);
+  }
+</style>

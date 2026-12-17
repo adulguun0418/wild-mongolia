@@ -1,0 +1,202 @@
+{
+  "slug": "takhi",
+  "order": 5,
+  "featured": true,
+  "name": {
+    "en": "Przewalski’s horse (takhi)",
+    "mn": "Тахь"
+  },
+  "scientificName": "Equus ferus przewalskii",
+  "category": "mammal",
+  "habitats": [
+    "steppe",
+    "gobi"
+  ],
+  "iucn": {
+    "status": "EN",
+    "year": 2011
+  },
+  "national": {
+    "source": {
+      "en": "Mongolian Red List of Mammals",
+      "mn": "Монгол орны хөхтөн амьтдын Улаан данс"
+    },
+    "verified": false
+  },
+  "population": {
+    "value": "900+",
+    "year": "2022",
+    "source": {
+      "en": "Review, Animals (2022)",
+      "mn": "Тойм судалгаа, Animals сэтгүүл (2022)"
+    },
+    "note": {
+      "en": "Free-ranging horses in Mongolia. Hustai alone holds about 420 (to verify).",
+      "mn": "Монголд чөлөөт байдалд амьдарч буй адуу. Зөвхөн Хустайд 420 орчим (шалгах шаардлагатай)."
+    },
+    "verified": true
+  },
+  "short": {
+    "en": "The wild horse that vanished from the wild — and came home to the Mongolian steppe.",
+    "mn": "Байгалиас алга болж байгаад Монголын тал нутагтаа эргэн ирсэн зэрлэг адуу."
+  },
+  "intro": {
+    "en": "Takhi, or Przewalski’s horse, is a stocky wild horse with an upright, dark mane. It was extinct in the wild by the 1960s and survived only in zoos. Since 1992, horses bred in captivity have been returned to Mongolia, and free-ranging herds now live at three sites.",
+    "mn": "Тахь буюу Пржевальскийн адуу нь босоо, бараан дэлтэй, бүдүүвтэр биетэй зэрлэг адуу юм. 1960-аад он гэхэд байгальд устаж, зөвхөн амьтны хүрээлэнд л үлдсэн. 1992 оноос хойш олзворлон үржүүлсэн адууг Монголд буцаан авчирч, одоо гурван газарт чөлөөт сүрэг амьдарч байна."
+  },
+  "habitat": {
+    "en": "Open grassland and desert steppe with access to water.",
+    "mn": "Устай ойр задгай тал хээр, цөлөрхөг хээр."
+  },
+  "distribution": {
+    "en": "Reintroduced at Hustai National Park (central Mongolia), Takhin Tal in Great Gobi B (south-west) and Khomiin Tal (west).",
+    "mn": "Хустайн байгалийн цогцолборт газар (төв Монгол), Говийн их дархан газрын “Б” хэсгийн Тахийн тал (баруун өмнө), Хомын тал (баруун)-д нутагшуулсан."
+  },
+  "diet": {
+    "en": "Grasses and sedges; in winter, dry grass and shrubs dug out from under the snow.",
+    "mn": "Өвс, улалж; өвөлдөө цасан доороос ухаж гаргасан хагд өвс, бут сөөг."
+  },
+  "facts": [
+    {
+      "en": "Takhi were extinct in the wild by the 1960s.",
+      "mn": "Тахь 1960-аад он гэхэд байгальд устсан."
+    },
+    {
+      "en": "The first 16 horses arrived at Hustai on 5 June 1992.",
+      "mn": "Анхны 16 тахь 1992 оны 6-р сарын 5-нд Хустайд ирсэн."
+    },
+    {
+      "en": "All living takhi descend from about a dozen wild-caught founders, so genetic diversity is carefully managed.",
+      "mn": "Өнөөдөр амьдарч буй бүх тахь байгалиас барьсан арав орчим үүсгэгч адуунаас гаралтай тул удамшлын олон янз байдлыг нь анхааралтай хянадаг.",
+      "verified": false
+    }
+  ],
+  "threats": [
+    {
+      "en": "A small gene pool descended from few founders.",
+      "mn": "Цөөн үүсгэгчээс гаралтай, удамшлын сан явцуу."
+    },
+    {
+      "en": "Severe winters (dzud) that can kill many horses in a single season.",
+      "mn": "Нэг өвөлд олон адуу хорогдуулж болох хүнд зуд."
+    },
+    {
+      "en": "Hybridisation with domestic horses and shared diseases.",
+      "mn": "Гэрийн адуутай эрлийзжих, өвчин халдах."
+    },
+    {
+      "en": "Competition with livestock for pasture and water.",
+      "mn": "Малтай бэлчээр, усны төлөө өрсөлдөх."
+    }
+  ],
+  "protection": [
+    {
+      "en": "Continued reintroductions and international genetic management with zoos.",
+      "mn": "Нутагшуулах ажлыг үргэлжлүүлж, амьтны хүрээлэнгүүдтэй хамтран удамшлын менежмент хийх."
+    },
+    {
+      "en": "Keeping takhi and domestic horses apart.",
+      "mn": "Тахь, гэрийн адууг холилдуулахгүй байх."
+    },
+    {
+      "en": "Protecting pasture and water in reintroduction areas, and monitoring every herd.",
+      "mn": "Нутагшуулсан газрын бэлчээр, усыг хамгаалж, сүрэг бүрийг хянах."
+    }
+  ],
+  "photos": [
+    {
+      "file": "takhi-1.jpg",
+      "alt": {
+        "en": "A takhi (Przewalski’s horse) walking through steppe grass in Mongolia",
+        "mn": "Монголын тал хээрийн өвсөн дундуур алхаж буй тахь"
+      },
+      "position": "35% 60%"
+    },
+    {
+      "file": "takhi-2.jpg",
+      "alt": {
+        "en": "Three takhi on a grassy ridge at Hustai National Park",
+        "mn": "Хустайн байгалийн цогцолборт газрын өвслөг нуруун дээр зогсох гурван тахь"
+      },
+      "position": "55% 45%"
+    },
+    {
+      "file": "takhi-3.jpg",
+      "alt": {
+        "en": "Takhi grazing on the desert steppe at Khomiin Tal, with dunes and mountains behind",
+        "mn": "Хомын талын цөлөрхөг хээрт бэлчиж буй тахь, ард нь элсэн манхан, уулс"
+      }
+    },
+    {
+      "file": "takhi-4.jpg",
+      "alt": {
+        "en": "A takhi standing on a rock at Hustai National Park",
+        "mn": "Хустайн байгалийн цогцолборт газарт хадан дээр зогсох тахь"
+      },
+      "position": "50% 40%"
+    }
+  ],
+  "mapRange": {
+    "polygons": [
+      [
+        [
+          105.6,
+          47.95
+        ],
+        [
+          106.25,
+          47.95
+        ],
+        [
+          106.3,
+          47.55
+        ],
+        [
+          105.65,
+          47.5
+        ]
+      ],
+      [
+        [
+          92.9,
+          45.9
+        ],
+        [
+          94.6,
+          45.9
+        ],
+        [
+          94.6,
+          45.1
+        ],
+        [
+          92.9,
+          45.1
+        ]
+      ],
+      [
+        [
+          94.9,
+          47.95
+        ],
+        [
+          95.7,
+          47.95
+        ],
+        [
+          95.7,
+          47.45
+        ],
+        [
+          94.9,
+          47.45
+        ]
+      ]
+    ],
+    "sites": [
+      "hustai",
+      "takhinTal",
+      "khomiinTal"
+    ]
+  }
+}

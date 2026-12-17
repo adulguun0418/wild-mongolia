@@ -1,0 +1,537 @@
+---
+/**
+ * Interactive habitat map. Everything is projected at build time with d3-geo from
+ * Natural Earth data (world-atlas, countries-50m); the client only toggles classes.
+ */
+import { geoConicEqualArea, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import world from 'world-atlas/countries-50m.json';
+import mongolia from '../data/mongolia.geo.json';
+import { regions, sites, ulaanbaatar } from '../data/map';
+import Photo from './Photo.astro';
+import StatusBadge from './StatusBadge.astro';
+import { useT, href, l, type Lang } from '../i18n';
+import type { Species } from '../lib/species';
+
+interface Props {
+  lang: Lang;
+  species: Species[];
+}
+const { lang, species } = Astro.props;
+const t = useT(lang);
+
+const W = 1000;
+const H = 560;
+const mn = (mongolia as any).features[0];
+const projection = geoConicEqualArea()
+  .parallels([43, 50])
+  .rotate([-103.5, 0])
+  .center([0, 47])
+  .fitExtent(
+    [
+      [28, 30],
+      [W - 28, H - 30],
+    ],
+    mn,
+  );
+const path = geoPath(projection);
+const outline = path(mn) ?? '';
+
+// Neighbouring countries for context, clipped to the viewport
+const countries = feature(world as any, (world as any).objects.countries) as any;
+const ctxPath = geoPath(
+  geoConicEqualArea()
+    .parallels([43, 50])
+    .rotate([-103.5, 0])
+    .center([0, 47])
+    .scale(projection.scale())
+    .translate(projection.translate())
+    .clipExtent([
+      [-200, -200],
+      [W + 200, H + 200],
+    ]),
+);
+const neighbours = countries.features
+  .filter((f: any) => ['643', '156', '398'].includes(String(f.id)))
+  .map((f: any) => ctxPath(f))
+  .filter(Boolean) as string[];
+
+const P = (c: [number, number]) => projection(c) as [number, number];
+const r1 = (n: number) => Math.round(n * 10) / 10;
+
+/** Closed Catmull-Rom spline through projected points → soft, organic outline */
+function smooth(points: [number, number][]) {
+  const p = points.map(P);
+  const n = p.length;
+  let d = `M${r1(p[0][0])},${r1(p[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = p[(i - 1 + n) % n];
+    const p1 = p[i];
+    const p2 = p[(i + 1) % n];
+    const p3 = p[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${r1(c1[0])},${r1(c1[1])} ${r1(c2[0])},${r1(c2[1])} ${r1(p2[0])},${r1(p2[1])}`;
+  }
+  return d + 'Z';
+}
+
+const ranges = species
+  .filter((s) => s.mapRange.polygons.length)
+  .map((s) => ({ s, d: s.mapRange.polygons.map(smooth).join(' ') }));
+
+const pct = (c: [number, number]) => {
+  const [x, y] = P(c);
+  return { left: `${((x / W) * 100).toFixed(2)}%`, top: `${((y / H) * 100).toFixed(2)}%`, x, y };
+};
+const ub = P(ulaanbaatar);
+const takhi = species.find((s) => s.slug === 'takhi');
+---
+
+<section id="habitats" class="map section theme-forest" data-nav-tone="dark" aria-labelledby="map-title">
+  <div class="container">
+    <header class="section-head section-head--split">
+      <div class="map-title">
+        <p class="eyebrow" data-reveal>{t('map.eyebrow')}</p>
+        <h2 id="map-title" class="display display--l" data-reveal style="--i:1">{t('map.title')}</h2>
+      </div>
+      <p class="lead muted" data-reveal style="--i:2">{t('map.text')}</p>
+    </header>
+
+    <div class="map-app" data-map>
+      <fieldset class="map-chips">
+        <legend class="label">{t('map.choose')}</legend>
+        <div class="map-chips__list">
+          <label class="mchip">
+            <input type="radio" name="map-species" value="" checked />
+            <span>{t('map.all')}</span>
+          </label>
+          {
+            ranges.map(({ s }) => (
+              <label class="mchip">
+                <input type="radio" name="map-species" value={s.slug} />
+                <span>{l(s.name, lang)}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="map-layout">
+        <div class="map-canvas" data-map-canvas>
+          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="map-svg-title" class="map-svg" data-active="">
+            <title id="map-svg-title">{t('map.label')}</title>
+            <defs>
+              <clipPath id="mn-clip"><path d={outline}></path></clipPath>
+              <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="2.5"></feGaussianBlur>
+              </filter>
+              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(216,200,169,0.08)" stroke-width="1"></line>
+              </pattern>
+            </defs>
+            <g class="map-neighbours" aria-hidden="true">
+              {neighbours.map((d) => <path d={d}></path>)}
+            </g>
+            <path class="map-land" d={outline}></path>
+            <path class="map-hatch" d={outline} fill="url(#hatch)"></path>
+            <g class="map-ranges" clip-path="url(#mn-clip)">
+              {
+                ranges.map(({ s, d }) => (
+                  <path class="map-range" d={d} data-range={s.slug} filter="url(#soft)">
+                    <title>{t('map.rangeLabel', { name: l(s.name, lang) })}</title>
+                  </path>
+                ))
+              }
+            </g>
+            <path class="map-outline" d={outline}></path>
+            <g class="map-labels" aria-hidden="true">
+              {
+                regions.map((r) => {
+                  const [x, y] = P(r.at);
+                  return (
+                    <text x={r1(x)} y={r1(y)} class="map-region">
+                      {t(`map.regions.${r.key}` as any)}
+                    </text>
+                  );
+                })
+              }
+              <circle cx={r1(ub[0])} cy={r1(ub[1])} r="4" class="map-city"></circle>
+              <text x={r1(ub[0] + 9)} y={r1(ub[1] + 4)} class="map-city-label">
+                {t('map.ub')}
+              </text>
+            </g>
+          </svg>
+          {
+            sites.map((site) => {
+              const p = pct(site.at);
+              return (
+                <button
+                  type="button"
+                  class="map-marker"
+                  style={`left:${p.left};top:${p.top}`}
+                  data-site={site.key}
+                  aria-label={`${t(`map.sites.${site.key}.name` as any)} — ${t('map.reintro')}`}
+                  aria-pressed="false"
+                >
+                  <span class="map-marker__dot" aria-hidden="true" />
+                </button>
+              );
+            })
+          }
+        </div>
+
+        <div class="map-panel" aria-live="polite" data-map-panel>
+          <div class="map-panel__item is-shown" data-panel="">
+            <p class="label muted">{t('map.choose')}</p>
+            <p class="map-panel__hint">{t('map.hint')}</p>
+            <ul role="list" class="map-legend">
+              <li><span class="sw sw--range" aria-hidden="true"></span>{t('map.legendRange')}</li>
+              <li><span class="sw sw--site" aria-hidden="true"></span>{t('map.reintro')}</li>
+              <li><span class="sw sw--city" aria-hidden="true"></span>{t('map.ub')}</li>
+            </ul>
+          </div>
+          {
+            ranges.map(({ s }) => {
+              const photo = s.photos[0];
+              return (
+                <article class="map-panel__item" data-panel={s.slug} hidden>
+                  <Photo
+                    file={photo?.file}
+                    alt={photo ? photo.alt[lang] : l(s.name, lang)}
+                    label={l(s.name, lang)}
+                    lang={lang}
+                    position={photo?.position}
+                    sizes="(min-width: 1000px) 26rem, 90vw"
+                    widths={[400, 640, 840]}
+                    aspect="16 / 10"
+                    class="map-panel__photo"
+                  />
+                  <div class="map-panel__body">
+                    <StatusBadge status={s.iucn.status} lang={lang} prefix="IUCN" size="s" />
+                    <h3 class="display display--s">{l(s.name, lang)}</h3>
+                    <p class="map-panel__names">
+                      <span lang={lang === 'mn' ? 'en' : 'mn'}>{lang === 'mn' ? s.name.en : s.name.mn}</span> ·{' '}
+                      <span class="sci">{s.scientificName}</span>
+                    </p>
+                    <p>{l(s.distribution, lang)}</p>
+                    <a class="link-arrow" href={href(lang, `/species/${s.slug}`)}>
+                      {t('map.viewProfile')} <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              );
+            })
+          }
+          {
+            sites.map((site) => (
+              <article class="map-panel__item" data-panel={`site:${site.key}`} hidden>
+                <p class="label map-panel__kicker">{t('map.reintro')}</p>
+                <h3 class="display display--s">{t(`map.sites.${site.key}.name` as any)}</h3>
+                <p>{t(`map.sites.${site.key}.text` as any)}</p>
+                {takhi && (
+                  <a class="link-arrow" href={href(lang, '/species/takhi')}>
+                    {l(takhi.name, lang)} <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                )}
+              </article>
+            ))
+          }
+        </div>
+      </div>
+      <p class="map-caption muted">{t('map.caption')}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/map.ts';
+</script>
+
+<style>
+  .map-title {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .map-chips {
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .map-chips legend {
+    margin-bottom: 0.8rem;
+    padding: 0;
+    color: var(--sand);
+  }
+  .map-chips__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .mchip {
+    position: relative;
+    display: inline-flex;
+  }
+  .mchip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .mchip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid rgb(216 200 169 / 0.35);
+    border-radius: var(--radius);
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 520;
+    color: #e9e7de;
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+  .mchip:hover span {
+    border-color: var(--sand);
+  }
+  .mchip input:checked + span {
+    background: var(--sand);
+    border-color: var(--sand);
+    color: var(--coal);
+  }
+  .mchip input:focus-visible + span {
+    outline: 2px solid var(--sand);
+    outline-offset: 2px;
+  }
+
+  .map-layout {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 1000px) {
+    .map-layout {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: start;
+      gap: 3rem;
+    }
+  }
+  .map-canvas {
+    position: relative;
+  }
+  .map-svg {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+  }
+  .map-neighbours path {
+    fill: rgb(255 255 255 / 0.025);
+    stroke: rgb(216 200 169 / 0.18);
+    stroke-width: 0.8;
+  }
+  .map-land {
+    fill: #2c473c;
+  }
+  .map-outline {
+    fill: none;
+    stroke: var(--sand);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+  .map-range {
+    fill: var(--sand);
+    fill-opacity: 0.08;
+    stroke: var(--sand);
+    stroke-opacity: 0;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition:
+      fill-opacity 0.6s var(--ease),
+      stroke-opacity 0.6s var(--ease);
+  }
+  .map-range:hover {
+    fill-opacity: 0.22;
+  }
+  .map-svg:not([data-active='']) .map-range {
+    fill-opacity: 0.03;
+  }
+  .map-svg .map-range.is-active {
+    fill-opacity: 0.55;
+    stroke-opacity: 0.9;
+  }
+  .map-region {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-anchor: middle;
+    fill: rgb(238 240 234 / 0.62);
+    paint-order: stroke;
+    stroke: rgb(36 59 50 / 0.85);
+    stroke-width: 3px;
+  }
+  .map-city {
+    fill: var(--white);
+    stroke: var(--forest);
+    stroke-width: 2;
+  }
+  .map-city-label {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 650;
+    fill: var(--white);
+    paint-order: stroke;
+    stroke: rgb(36 59 50 / 0.9);
+    stroke-width: 3px;
+  }
+  .map-marker {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .map-marker__dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--st-en);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 0 rgb(184 90 34 / 0.6);
+    transition: scale 0.3s var(--ease);
+  }
+  .map-marker:hover .map-marker__dot,
+  .map-marker[aria-pressed='true'] .map-marker__dot {
+    scale: 1.3;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map-marker__dot {
+      animation: pulse 2.6s ease-out infinite;
+    }
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(216 200 169 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 14px rgb(216 200 169 / 0);
+    }
+  }
+
+  .map-panel {
+    position: relative;
+    display: grid;
+    background: var(--forest-2);
+    border: 1px solid rgb(216 200 169 / 0.16);
+    min-height: 16rem;
+  }
+  .map-panel__item {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  .map-panel__item:has(.map-panel__photo) {
+    padding: 0;
+  }
+  .map-panel__item[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map-panel__item.is-shown {
+      animation: panel-in 0.55s var(--ease) both;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  .map-panel__body {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+    padding: 1.25rem 1.5rem 1.6rem;
+  }
+  .map-panel__body p,
+  .map-panel__item > p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .map-panel__names {
+    font-family: var(--font-sans);
+    font-size: 0.85rem !important;
+    color: #c7c9b5;
+  }
+  .map-panel__hint {
+    color: #dfe1d6;
+  }
+  .map-panel__kicker {
+    color: var(--sand);
+  }
+  .map-legend {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+  }
+  .map-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .sw {
+    width: 18px;
+    height: 12px;
+    flex-shrink: 0;
+  }
+  .sw--range {
+    background: rgb(216 200 169 / 0.5);
+    border: 1px solid var(--sand);
+  }
+  .sw--site {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--st-en);
+    border: 2px solid var(--white);
+  }
+  .sw--city {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .map-caption {
+    margin-top: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    max-width: 70ch;
+  }
+  @media (max-width: 640px) {
+    .map-region {
+      font-size: 24px;
+      letter-spacing: 0.06em;
+    }
+    .map-city-label {
+      font-size: 26px;
+    }
+    .map-city {
+      r: 7px;
+    }
+  }
+</style>

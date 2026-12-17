@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useT, href, langStaticPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const goals = t.raw<string[]>('about.goals');
+const accuracy = t.raw<string[]>('about.accuracy');
+const sources = t.raw<string[]>('about.sources');
+---
+
+<BaseLayout lang={lang} title={t('about.metaTitle')} description={t('about.lead')}>
+  <section class="about section theme-light" data-nav-tone="light">
+    <div class="container about__grid">
+      <header class="about__head">
+        <p class="eyebrow">{t('site.name')}</p>
+        <h1 class="display display--l">{t('about.title')}</h1>
+        <p class="lead">{t('about.lead')}</p>
+      </header>
+
+      <div class="about__body">
+        <section>
+          <h2 class="display display--s">{t('about.goalTitle')}</h2>
+          <ol role="list" class="about__goals">
+            {goals.map((g, i) => <li><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{g}</li>)}
+          </ol>
+        </section>
+        <section>
+          <h2 class="display display--s">{t('about.accuracyTitle')}</h2>
+          <ul class="about__list">{accuracy.map((a) => <li>{a}</li>)}</ul>
+        </section>
+        <section>
+          <h2 class="display display--s">{t('about.sourcesTitle')}</h2>
+          <ul class="about__list">{sources.map((a) => <li>{a}</li>)}</ul>
+        </section>
+        <section>
+          <h2 class="display display--s">{t('about.photosTitle')}</h2>
+          <p>{t('about.photos')}</p>
+          <p><a class="link-arrow" href={href(lang, '/credits')}>{t('footer.credits')} <span class="arrow" aria-hidden="true">→</span></a></p>
+        </section>
+        <p class="about__feedback muted">{t('about.feedback')}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: calc(var(--nav-h) + clamp(3rem, 7vw, 6rem));
+  }
+  .about__grid {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 1000px) {
+    .about__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 6rem;
+    }
+    .about__head {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+      align-self: start;
+    }
+  }
+  .about__head {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .about__body {
+    display: grid;
+    gap: 3rem;
+  }
+  .about__body section {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(23 26 23 / 0.15);
+  }
+  .about__goals li {
+    display: flex;
+    gap: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.45;
+    padding-block: 0.6rem;
+  }
+  .about__goals span {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--olive-ink);
+    padding-top: 0.35rem;
+  }
+  .about__list {
+    padding-left: 1.2rem;
+  }
+  .about__list li + li {
+    margin-top: 0.5rem;
+  }
+  .about__list li::marker {
+    color: var(--olive-ink);
+  }
+  .about .link-arrow {
+    color: var(--forest);
+  }
+</style>

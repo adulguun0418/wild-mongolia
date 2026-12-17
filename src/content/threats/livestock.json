@@ -1,0 +1,27 @@
+{
+  "order": 6,
+  "title": {
+    "en": "Competition with livestock",
+    "mn": "Малтай өрсөлдөх"
+  },
+  "text": {
+    "en": "Mongolia’s livestock numbers have grown to tens of millions. Herds share pasture and water with wild animals and can pass on diseases.",
+    "mn": "Монголын малын тоо хэдэн арван саяд хүрсэн. Мал зэрлэг амьтадтай бэлчээр, усаа хуваалцаж, өвчин халдааж болдог."
+  },
+  "species": [
+    "saiga",
+    "takhi",
+    "wild-camel",
+    "argali",
+    "khulan",
+    "snow-leopard"
+  ],
+  "photo": {
+    "file": "threat-livestock-1.jpg",
+    "alt": {
+      "en": "Large flocks of sheep and goats grazing a forested valley in Arkhangai province",
+      "mn": "Архангай аймгийн ойт хөндийд бэлчиж буй хонь, ямааны том сүрэг"
+    },
+    "position": "50% 70%"
+  }
+}

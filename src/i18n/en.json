@@ -1,0 +1,280 @@
+{
+  "site": {
+    "name": "WILD MONGOLIA",
+    "tagline": "Discover. Understand. Protect.",
+    "description": "A photography-led guide to Mongolia's threatened wildlife — snow leopards, Gobi bears, takhi, saiga and more — and why protecting them matters.",
+    "langName": "English",
+    "home": "WILD MONGOLIA home"
+  },
+  "nav": {
+    "home": "Home",
+    "animals": "Discover Animals",
+    "habitats": "Habitats",
+    "conservation": "Conservation",
+    "about": "About",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "primary": "Main navigation",
+    "language": "Language",
+    "switchTo": "Монгол хэл рүү шилжих"
+  },
+  "hero": {
+    "eyebrow": "Wildlife of Mongolia",
+    "title": "The wild is worth protecting.",
+    "text": "Discover the extraordinary wildlife of Mongolia. Meet the species that call these vast landscapes home, and learn why their future matters.",
+    "ctaPrimary": "Explore wildlife",
+    "ctaSecondary": "Why conservation matters",
+    "scroll": "Scroll"
+  },
+  "intro": {
+    "eyebrow": "One country, many worlds",
+    "title": "One land. Extraordinary life.",
+    "lead": "Mongolia is one of the last great open landscapes on Earth. In a single country, grasslands roll for hundreds of kilometres, desert gives way to glacier-topped mountains, and larch taiga runs down to clear northern lakes.",
+    "body": "These ecosystems are vast, but they are not empty. They are shaped by wild herds that still migrate, predators that need entire mountain ranges, and herding families who have shared the land with wildlife for centuries.",
+    "ecosystems": {
+      "steppe": {
+        "name": "The steppe",
+        "text": "Some of the largest intact temperate grasslands left on Earth, home to gazelle herds, marmots and raptors."
+      },
+      "gobi": {
+        "name": "The Gobi Desert",
+        "text": "Gravel plains, dunes and rare oases where wild camels, khulan and the Gobi bear survive."
+      },
+      "altai": {
+        "name": "The Altai Mountains",
+        "text": "High, rugged ranges in the west — the stronghold of snow leopards and argali."
+      },
+      "taiga": {
+        "name": "Taiga and forests",
+        "text": "Northern larch and pine forests around Khövsgöl and Khentii, refuge of musk deer and reindeer."
+      },
+      "water": {
+        "name": "Alpine and freshwater",
+        "text": "Glacial lakes, rivers and wetlands that are lifelines for cranes and migrating birds."
+      }
+    }
+  },
+  "featured": {
+    "eyebrow": "Featured wildlife",
+    "title": "Meet the wild.",
+    "text": "Six species whose stories show both how remarkable Mongolia's wildlife is, and how much it depends on us.",
+    "explore": "Explore species"
+  },
+  "directory": {
+    "eyebrow": "Species directory",
+    "title": "More than six stories.",
+    "text": "Mammals of the mountains and desert, birds of the steppe and wetlands. Filter by IUCN status, group or habitat.",
+    "filters": "Filter species",
+    "status": "IUCN status",
+    "category": "Group",
+    "habitat": "Habitat",
+    "all": "All",
+    "clear": "Clear filters",
+    "results": "{count} species shown",
+    "resultsOne": "1 species shown",
+    "empty": "No species match these filters.",
+    "emptyHint": "Try removing one of the filters, or clear them all."
+  },
+  "category": {
+    "mammal": "Mammal",
+    "bird": "Bird"
+  },
+  "habitat": {
+    "mountains": "Mountains",
+    "gobi": "Gobi",
+    "steppe": "Steppe",
+    "taiga": "Taiga & forest",
+    "wetlands": "Wetlands & lakes"
+  },
+  "status": {
+    "CR": "Critically Endangered",
+    "EN": "Endangered",
+    "VU": "Vulnerable",
+    "NT": "Near Threatened",
+    "LC": "Least Concern",
+    "NE": "Not Evaluated",
+    "DD": "Data Deficient"
+  },
+  "map": {
+    "eyebrow": "Habitat map",
+    "title": "Explore their world.",
+    "text": "From the Altai in the far west to the eastern steppe, each species depends on a different part of Mongolia. Choose a species to see roughly where it lives.",
+    "caption": "Ranges are simplified for orientation, not exact distributions. Markers show reintroduction sites, not sightings.",
+    "choose": "Choose a species",
+    "all": "All species",
+    "rangeLabel": "Approximate range of the {name}",
+    "reintro": "Takhi reintroduction site",
+    "viewProfile": "View species profile",
+    "hint": "Select a species, a range or a marker to learn more.",
+    "ub": "Ulaanbaatar",
+    "label": "Map of Mongolia showing approximate wildlife ranges",
+    "regions": {
+      "altai": "Mongolian Altai",
+      "gobiAltai": "Gobi Altai",
+      "khangai": "Khangai",
+      "khentii": "Khentii",
+      "khuvsgul": "Khövsgöl taiga",
+      "lakes": "Great Lakes Depression",
+      "gobi": "Gobi",
+      "east": "Eastern steppe"
+    },
+    "sites": {
+      "hustai": {
+        "name": "Hustai National Park",
+        "text": "The first takhi arrived here on 5 June 1992. Today it holds one of the largest free-ranging herds."
+      },
+      "takhinTal": {
+        "name": "Takhin Tal, Great Gobi B",
+        "text": "Desert-steppe reintroduction site in the Dzungarian Gobi, where takhi were last seen in the wild in the 1960s."
+      },
+      "khomiinTal": {
+        "name": "Khomiin Tal",
+        "text": "Reintroduction site in western Mongolia, in the buffer zone of Khar Us Nuur National Park."
+      }
+    },
+    "legendRange": "Approximate range"
+  },
+  "threats": {
+    "eyebrow": "Threats",
+    "title": "The challenges they face.",
+    "text": "Most threats are connected: a warmer, drier climate, more livestock and new mines all compete for the same grass, water and space.",
+    "affects": "Species affected"
+  },
+  "conservation": {
+    "eyebrow": "Conservation",
+    "title": "The future is in our hands.",
+    "lead": "Mongolia has brought species back from the edge before. Takhi returned after disappearing from the wild; saiga numbers have recovered from a few hundred to tens of thousands. Recovery is possible when science, rangers and communities work together.",
+    "pillars": {
+      "protected": {
+        "title": "Protected areas",
+        "text": "A national network of strictly protected areas, national parks and nature reserves protects key habitat, from Great Gobi A and B to the Altai and Khövsgöl."
+      },
+      "research": {
+        "title": "Wildlife research",
+        "text": "Camera traps, GPS collars and genetic sampling show where animals move and how many remain, so protection can focus where it matters most."
+      },
+      "habitat": {
+        "title": "Habitat protection",
+        "text": "Keeping migration routes open, protecting water sources and limiting fences, roads and mines in critical areas."
+      },
+      "community": {
+        "title": "Community involvement",
+        "text": "Herding families are the eyes of the steppe. Community rangers, predator-proof corrals and better herding incomes reduce conflict."
+      },
+      "poaching": {
+        "title": "Anti-poaching",
+        "text": "Ranger patrols, border cooperation and stronger penalties make illegal hunting and wildlife trade harder."
+      }
+    },
+    "orgsTitle": "Who is working on it",
+    "orgsText": "Government agencies, national parks and conservation organisations work alongside local communities. Find out more and support their work.",
+    "orgs": {
+      "ministry": "Ministry of Environment and Climate Change of Mongolia",
+      "wwf": "WWF-Mongolia",
+      "wcs": "WCS Mongolia",
+      "slcf": "Snow Leopard Conservation Foundation",
+      "hustai": "Hustai National Park"
+    }
+  },
+  "closing": {
+    "title": "Keep Mongolia wild.",
+    "text": "Every species has a place in nature. Protecting them means protecting the future of Mongolia's extraordinary wilderness.",
+    "cta": "Explore the wildlife"
+  },
+  "footer": {
+    "description": "An educational, photography-led guide to the threatened wildlife of Mongolia.",
+    "explore": "Explore",
+    "dataTitle": "About the data",
+    "dataNote": "IUCN status is the global Red List category for the whole species. Mongolian national status comes from the Mongolian Red List and Red Book and can differ. Items marked “To verify” are still being checked against current sources.",
+    "credits": "Photo credits",
+    "photos": "Photos from Wikimedia Commons contributors under free licences.",
+    "map": "Map data: Natural Earth (public domain).",
+    "copyright": "© {year} WILD MONGOLIA. An educational project.",
+    "message": "Every species has a place. Keep Mongolia wild."
+  },
+  "species": {
+    "iucn": "IUCN global status",
+    "assessed": "Assessed {year}",
+    "national": "Mongolian national status",
+    "nationalUnknown": "Not yet confirmed",
+    "population": "Population in Mongolia",
+    "noEstimate": "No reliable estimate",
+    "source": "Source",
+    "category": "Group",
+    "habitats": "Habitats",
+    "scientific": "Scientific name",
+    "habitat": "Natural habitat",
+    "distribution": "Where in Mongolia",
+    "diet": "Diet",
+    "facts": "Did you know?",
+    "threats": "Main threats",
+    "protection": "How it can be protected",
+    "gallery": "Gallery",
+    "credits": "Photo credits",
+    "related": "Shares its habitat with",
+    "back": "Back to wildlife directory",
+    "toVerify": "To verify",
+    "toVerifyTitle": "This item has not yet been confirmed against a current source.",
+    "keyFacts": "Key facts",
+    "metaTitle": "{name} in Mongolia",
+    "onMap": "See it on the map"
+  },
+  "photo": {
+    "placeholder": "Photograph to come",
+    "credit": "Photo",
+    "captive": "photographed in captivity"
+  },
+  "credits": {
+    "title": "Photo credits",
+    "metaTitle": "Photo credits",
+    "intro": "Every photograph on this site comes from Wikimedia Commons and is used under a free licence (CC0, Public Domain, CC BY or CC BY-SA). We are grateful to the photographers who share their work.",
+    "photo": "Photo",
+    "author": "Author",
+    "license": "Licence",
+    "source": "Source",
+    "view": "View on Wikimedia Commons",
+    "usedFor": "Used for",
+    "landscapes": "Landscapes, threats and conservation",
+    "mapData": "Map: Natural Earth 1:50m country boundaries, via the world-atlas package (public domain).",
+    "changes": "Photos were resized and cropped for the web; no other changes were made."
+  },
+  "about": {
+    "title": "About the project",
+    "metaTitle": "About",
+    "lead": "WILD MONGOLIA is an educational guide to the country's threatened wildlife, written for students, travellers and anyone curious about Mongolia's nature, in Mongolian and English.",
+    "goalTitle": "What we want to show",
+    "goals": [
+      "Mongolia has extraordinary wildlife.",
+      "Some of these species face serious conservation challenges.",
+      "Protecting them matters for future generations."
+    ],
+    "accuracyTitle": "How we handle facts",
+    "accuracy": [
+      "IUCN global status and Mongolian national status are always shown separately and labelled.",
+      "Every population figure shows its source and year. Where no reliable estimate exists, we say so.",
+      "Anything not yet confirmed against a current source carries a visible “To verify” tag.",
+      "Maps show simplified, approximate ranges for orientation — never sightings or exact locations."
+    ],
+    "sourcesTitle": "Main sources",
+    "sources": [
+      "IUCN Red List of Threatened Species",
+      "Mongolian Red List of Mammals and Mongolian Red Book",
+      "National snow leopard population assessment (2017–2021)",
+      "WWF-Mongolia saiga monitoring",
+      "Published research on the Gobi bear, takhi and khulan"
+    ],
+    "photosTitle": "Photography",
+    "photos": "All photos are real photographs from Wikimedia Commons under free licences, credited on every image and on the credits page. Where only a captive animal could be found, the credit says so.",
+    "feedback": "Spotted an error? Conservation data changes quickly — corrections from researchers and rangers are always welcome."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The trail goes cold here. The page you were looking for doesn't exist or has moved.",
+    "cta": "Back to home"
+  },
+  "typeTest": {
+    "title": "Typography check"
+  }
+}

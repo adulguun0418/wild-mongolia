@@ -1,0 +1,25 @@
+---
+// Mongolian is the default locale: send visitors straight to /mn/.
+import { href } from '../i18n';
+const target = href('mn');
+const canonical = new URL(target, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8" />
+    <title>WILD MONGOLIA</title>
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="mn" href={new URL(href('mn'), Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(href('en'), Astro.site).href} />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.search + location.hash);
+    </script>
+  </head>
+  <body style="background:#171a17;color:#d8c8a9;font-family:sans-serif">
+    <p><a href={href('mn')} style="color:inherit">Монгол</a> · <a href={href('en')} style="color:inherit">English</a></p>
+  </body>
+</html>
